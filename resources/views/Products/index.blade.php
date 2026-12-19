@@ -11,6 +11,15 @@
         <div>
             <h3>{{ $product->name }}</h3>
 
+            @if($product->image)
+                <img src="{{ asset('storage/' .$product->image)}}"
+                    alt="{{$product->name}}"
+                    width="150">
+            @else
+                <p>No image Uploaded</p> 
+
+            @endif
+
             <p>Price: ₹{{ $product->price }}</p>
 
             <p>Category: {{ $product->category->name ?? 'N/A' }}</p>

@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreProductRequest;
+use App\Models\Category;
+use App\Models\Product;
+
 
 class ProductController extends Controller
 {
@@ -28,7 +31,9 @@ class ProductController extends Controller
      */
     public function create()
     {
-        //
+    $categories = Category::all();
+
+    return view('products.create', compact('categories'));
     }
 
     /**
@@ -38,7 +43,22 @@ class ProductController extends Controller
 {
     $validated = $request->validated();
 
-    // We will add product-saving logic here.
+    $sellerProfile=auth()->user()->sellerProfile;
+
+    $validated['slug']=\Illuminate\Support\Str::slug($validated['name']);
+
+    $validated['seller_id']=$sellerProfile->id;
+
+    if($request->hasFile('image')){
+        $validated['image']=$request->file('image')
+            ->store('products','public');
+    }
+    Product::create($validated);
+
+    return redirect()
+        ->route('seller.products.index')
+        ->with('sucess','product added successfully!');
+
 }
 
     /**

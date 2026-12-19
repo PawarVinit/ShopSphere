@@ -15,6 +15,7 @@ protected $fillable = [
     'price',
     'stock',
     'status',
+    'image',
 ];
 
     // Product belongs to one seller
