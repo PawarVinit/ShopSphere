@@ -6,15 +6,17 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreProductRequest;
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 
 class ProductController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      */
     public function index()
-{
+    {
     $sellerProfile = auth()->user()->sellerProfile;
 
     $products = $sellerProfile
@@ -40,7 +42,7 @@ class ProductController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(StoreProductRequest $request)
-{
+    {
     $validated = $request->validated();
 
     $sellerProfile=auth()->user()->sellerProfile;
@@ -59,7 +61,7 @@ class ProductController extends Controller
         ->route('seller.products.index')
         ->with('sucess','product added successfully!');
 
-}
+    }
 
     /**
      * Display the specified resource.
@@ -72,18 +74,45 @@ class ProductController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
-    }
+   public function edit(Product $product)
+{
+    $this->authorize('update', $product);
+
+    $categories = Category::all();
+
+    return view('products.edit', compact('product', 'categories'));
+}
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(StoreProductRequest $request, Product $product)
+{
+    $this->authorize('update', $product);
+
+    $validated = $request->validated();
+
+    $validated['slug'] = \Illuminate\Support\Str::slug($validated['name']);
+
+    if ($request->hasFile('image')) {
+
+        // Delete the old image
+        if ($product->image) {
+            \Illuminate\Support\Facades\Storage::disk('public')
+                ->delete($product->image);
+        }
+
+        // Store the new image
+        $validated['image'] = $request->file('image')
+            ->store('products', 'public');
     }
+
+    $product->update($validated);
+
+    return redirect()
+        ->route('seller.products.index')
+        ->with('success', 'Product updated successfully!');
+}
 
     /**
      * Remove the specified resource from storage.
