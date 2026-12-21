@@ -15,6 +15,9 @@ Route::get('/', [HomeController::class, 'index'])
 
 Route::get('/shopsphere',[HomeController::class,'index']);
 
+Route::get('/products/{product}', [HomeController::class, 'show'])
+    ->name('products.show');
+
 
 // Seller Routes
 Route::prefix('seller')

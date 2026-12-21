@@ -28,17 +28,16 @@
 <h2>Available Products</h2>
 
 @forelse($products as $product)
-
     <div>
         <h3>{{ $product->name }}</h3>
-
         <p>Price: ₹{{ $product->price }}</p>
-
         <p>{{ $product->description }}</p>
+
+        <a href="{{ route('products.show', $product->id) }}">
+            View Details
+        </a>
     </div>
-
     <hr>
-
 @empty
 
     <p>No active products available.</p>
