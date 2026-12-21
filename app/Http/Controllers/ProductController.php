@@ -33,8 +33,27 @@ class ProductController extends Controller
         $query->where('category_id', $request->category_id);
     }
 
-    $products = $query->latest()->paginate(10)->withQueryString();
+$sort = $request->get('sort', 'latest');
 
+switch ($sort) {
+    case 'name':
+        $query->orderBy('name', 'asc');
+        break;
+
+    case 'price_low':
+        $query->orderBy('price', 'asc');
+        break;
+
+    case 'price_high':
+        $query->orderBy('price', 'desc');
+        break;
+
+    default:
+        $query->latest();
+        break;
+}
+
+$products = $query->paginate(10)->withQueryString();
     $categories = Category::all();
 
     return view('products.index', compact('products', 'categories'));

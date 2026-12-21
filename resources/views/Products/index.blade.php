@@ -26,6 +26,23 @@
     </select>
 
     <button type="submit">Search / Filter</button>
+    <select name="sort">
+    <option value="latest" {{ request('sort', 'latest') == 'latest' ? 'selected' : '' }}>
+        Latest Products
+    </option>
+
+    <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>
+        Name (A-Z)
+    </option>
+
+    <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>
+        Price (Low to High)
+    </option>
+
+    <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>
+        Price (High to Low)
+    </option>
+</select>
 
     <a href="{{ route('seller.products.index') }}">Reset</a>
 
