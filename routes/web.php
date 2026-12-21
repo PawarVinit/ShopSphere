@@ -7,8 +7,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
-
-
+use App\Http\Controllers\CartController;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
@@ -18,6 +17,24 @@ Route::get('/shopsphere',[HomeController::class,'index']);
 Route::get('/products/{product}', [HomeController::class, 'show'])
     ->name('products.show');
 
+// Cart Routes
+Route::post('/cart/add/{product}', [CartController::class, 'addToCart'])
+    ->middleware('auth')
+    ->name('cart.add');
+
+// Update Cart Route
+Route::put('/cart/update/{cart}', [CartController::class, 'update'])
+    ->middleware('auth')
+    ->name('cart.update');
+
+Route::get('/cart', [CartController::class, 'index'])
+    ->middleware('auth')
+    ->name('cart.index');
+
+// Remove Cart Route
+Route::delete('/cart/remove/{cart}', [CartController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('cart.destroy');
 
 // Seller Routes
 Route::prefix('seller')

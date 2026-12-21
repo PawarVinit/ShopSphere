@@ -13,14 +13,25 @@
 
     <p><strong>Available Stock:</strong> {{ $product->stock }}</p>
 
-    @if($product->image)
+        @if($product->image)
         <img src="{{ asset('storage/' . $product->image) }}"
              alt="{{ $product->name }}"
              width="250">
     @endif
 
-    <br>
+    {{-- Add to Cart --}}
+    @auth
+        @if(auth()->user()->role === 'customer')
+            <form action="{{ route('cart.add', $product->id) }}" method="POST">
+                @csrf
+                <button type="submit">Add to Cart</button>
+            </form>
+        @endif
+    @else
+        <a href="{{ route('login') }}">Login to Add to Cart</a>
+    @endauth
 
+    <br>
     <a href="{{ route('home') }}">Back to Home</a>
 
 @endsection
