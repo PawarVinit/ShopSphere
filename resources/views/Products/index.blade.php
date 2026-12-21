@@ -30,16 +30,17 @@
                 </a>
             @endcan
 
-            @can('delete', $product)
-                <form action="{{ route('seller.products.destroy', $product->id) }}"
-                method="POST">
+           @can('delete', $product)
+          <form action="{{ route('seller.products.destroy', $product->id) }}"
+          method="POST"
+          onsubmit="return confirm('Are you sure you want to delete this product?')">
 
-                 @csrf
-                 @method('DELETE')
+        @csrf
+        @method('DELETE')
 
-                <button type="submit">Delete</button>
-                </form>
-             @endcan
+        <button type="submit">Delete</button>
+        </form>
+        @endcan
         </div>
 
         <hr>

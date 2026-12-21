@@ -117,8 +117,19 @@ class ProductController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
-    {
-        //
+   public function destroy(Product $product)
+{
+    $this->authorize('delete', $product);
+
+    if ($product->image) {
+        \Illuminate\Support\Facades\Storage::disk('public')
+            ->delete($product->image);
     }
+
+    $product->delete();
+
+    return redirect()
+        ->route('seller.products.index')
+        ->with('success', 'Product deleted successfully!');
+}
 }
