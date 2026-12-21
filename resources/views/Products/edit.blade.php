@@ -52,11 +52,22 @@
         <label>Stock</label>
         <input type="number" name="stock"
                value="{{ old('stock', $product->stock) }}">
-               
-        @error('stock')
-        <p style="color: red;">{{ $message }}</p>
-        @enderror
-        <br><br>
+
+        <label for="status">Product Status</label>
+
+    <select name="status" id="status">
+    <option value="active"
+        {{ old('status', $product->status) == 'active' ? 'selected' : '' }}>
+        Active
+    </option>
+
+    <option value="inactive"
+        {{ old('status', $product->status) == 'inactive' ? 'selected' : '' }}>
+        Inactive
+    </option>
+    </select>
+
+    <br><br>
 
         <label>Current Image</label>
 

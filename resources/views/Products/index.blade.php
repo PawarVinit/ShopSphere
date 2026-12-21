@@ -53,6 +53,14 @@
 
         <div>
             <h3>{{ $product->name }}</h3>
+            <p>
+             Status:
+             @if($product->status == 'active')
+             <span style="color: green;">Active</span>
+             @else
+                <span style="color: red;">Inactive</span>
+            @endif
+            </p>
 
             @if($product->image)
                 <img src="{{ asset('storage/' .$product->image)}}"

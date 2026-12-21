@@ -63,6 +63,14 @@
             <input type="number" name="stock"
                    value="{{ old('stock') }}" required>
         </div>
+        <div>
+    <label for="status">Product Status</label>
+
+    <select name="status" id="status">
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+    </select>
+    </div>
 
         <br>
 
