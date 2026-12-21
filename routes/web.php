@@ -9,9 +9,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 Route::get('/shopsphere',[HomeController::class,'index']);
 
@@ -42,10 +42,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('categories', CategoryController::class);
 
-});
-
-Route::get('/', function () {
-    return view('home');
 });
 
 // Registration Routes

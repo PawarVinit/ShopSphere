@@ -23,5 +23,26 @@
 <x-card title="Admin Dashboard">
     <p>Manage categories and sellers.</p>
 </x-card>
+<hr>
+
+<h2>Available Products</h2>
+
+@forelse($products as $product)
+
+    <div>
+        <h3>{{ $product->name }}</h3>
+
+        <p>Price: ₹{{ $product->price }}</p>
+
+        <p>{{ $product->description }}</p>
+    </div>
+
+    <hr>
+
+@empty
+
+    <p>No active products available.</p>
+
+@endforelse
 
 @endsection

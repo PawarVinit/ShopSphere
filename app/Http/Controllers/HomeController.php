@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Product;
 
 class HomeController extends Controller
 {
-    function index(){
+    public function index()
+    {
+        $products = Product::where('status', 'active')
+            ->latest()
+            ->get();
 
-        return "Home";
-
+        return view('home', compact('products'));
     }
 }
