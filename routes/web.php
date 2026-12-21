@@ -8,6 +8,8 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
+
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
@@ -96,4 +98,19 @@ Route::view('/seller/dashboard', 'dashboard.seller')
 Route::view('/admin/dashboard', 'dashboard.admin')
     ->middleware(['auth', 'role:admin'])
     ->name('admin.dashboard');
+
+// Checkout Route
+Route::get('/checkout', [OrderController::class, 'checkout'])
+    ->middleware('auth')
+    ->name('checkout');
+
+    // Customer Order History Route
+Route::get('/my-orders', [OrderController::class, 'myOrders'])
+    ->middleware('auth')
+    ->name('orders.index');
+
+    // Place Order Route
+Route::post('/checkout/place-order', [OrderController::class, 'placeOrder'])
+    ->middleware('auth')
+    ->name('checkout.place');
 

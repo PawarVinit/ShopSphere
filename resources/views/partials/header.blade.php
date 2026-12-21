@@ -14,7 +14,8 @@
             @endif
 
             @if(auth()->user()->role === 'customer')
-                <a href="{{ route('cart.index') }}">My Cart</a>
+            <a href="{{ route('cart.index') }}">My Cart</a>
+            <a href="{{ route('orders.index') }}">My Orders</a>
             @endif
         @else
             <a href="{{ route('login') }}">Login</a>

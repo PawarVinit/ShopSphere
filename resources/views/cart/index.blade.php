@@ -14,7 +14,6 @@
 
             <p>Price: ₹{{ $cart->product->price }}</p>
 
-            {{-- Update Quantity --}}
             <form action="{{ route('cart.update', $cart->id) }}" method="POST">
                 @csrf
                 @method('PUT')
@@ -32,24 +31,21 @@
                 <button type="submit">Update</button>
             </form>
 
-            {{-- Product Subtotal --}}
             <p>
                 Subtotal:
                 ₹{{ $cart->product->price * $cart->quantity }}
             </p>
 
-            {{-- Remove Product --}}
             <form
                 action="{{ route('cart.destroy', $cart->id) }}"
                 method="POST"
-                onsubmit="return confirm('Are you sure you want to remove this product?')"
+                onsubmit="return confirm('Remove this product?')"
             >
                 @csrf
                 @method('DELETE')
 
                 <button type="submit">Remove</button>
             </form>
-
         </div>
 
         <hr>
@@ -60,12 +56,11 @@
 
     @endforelse
 
-    {{-- Grand Total --}}
     @if($carts->count() > 0)
 
-        <hr>
-
         <h3>Grand Total: ₹{{ $total }}</h3>
+
+        <a href="{{ route('checkout') }}">Proceed to Checkout</a>
 
     @endif
 
