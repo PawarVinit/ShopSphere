@@ -33,7 +33,7 @@ class ProductController extends Controller
         $query->where('category_id', $request->category_id);
     }
 
-    $products = $query->latest()->get();
+    $products = $query->latest()->paginate(10)->withQueryString();
 
     $categories = Category::all();
 

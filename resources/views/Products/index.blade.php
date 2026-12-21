@@ -73,5 +73,6 @@
     @empty
     <p>No products found matching your search or category.</p>
     @endforelse
+    {{ $products->links() }}
 
 @endsection
