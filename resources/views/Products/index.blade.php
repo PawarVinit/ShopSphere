@@ -5,7 +5,33 @@
 @section('content')
 
     <h2>My Products</h2>
+    <form action="{{ route('seller.products.index') }}" method="GET">
 
+    <input
+        type="text"
+        name="search"
+        placeholder="Search product..."
+        value="{{ request('search') }}"
+    >
+
+    <select name="category_id">
+        <option value="">All Categories</option>
+
+        @foreach($categories as $category)
+            <option value="{{ $category->id }}"
+                {{ request('category_id') == $category->id ? 'selected' : '' }}>
+                {{ $category->name }}
+            </option>
+        @endforeach
+    </select>
+
+    <button type="submit">Search / Filter</button>
+
+    <a href="{{ route('seller.products.index') }}">Reset</a>
+
+</form>
+
+<hr>
     @forelse($products as $product)
 
         <div>
@@ -45,9 +71,7 @@
 
         <hr>
     @empty
-
-        <p>No products found.</p>
-
+    <p>No products found matching your search or category.</p>
     @endforelse
 
 @endsection

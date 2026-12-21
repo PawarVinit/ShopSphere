@@ -15,17 +15,29 @@ class ProductController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
+   public function index(Request $request)
+{
     $sellerProfile = auth()->user()->sellerProfile;
 
-    $products = $sellerProfile
+    $query = $sellerProfile
         ->products()
-        ->with('category')
-        ->latest()
-        ->get();
+        ->with('category');
 
-    return view('products.index', compact('products'));
+    // Search products by name
+    if ($request->filled('search')) {
+        $query->where('name', 'like', '%' . $request->search . '%');
+    }
+
+    // Filter products by category
+    if ($request->filled('category_id')) {
+        $query->where('category_id', $request->category_id);
+    }
+
+    $products = $query->latest()->get();
+
+    $categories = Category::all();
+
+    return view('products.index', compact('products', 'categories'));
 }
 
     /**
