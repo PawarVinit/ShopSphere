@@ -11,6 +11,9 @@
 
         <div>
             <h3>Order #{{ $order->id }}</h3>
+            <a href="{{ route('orders.show', $order->id) }}">
+            View Order Details
+            </a>
 
             <p>
                 Total: ₹{{ $order->total_amount }}

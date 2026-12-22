@@ -11,6 +11,7 @@
 
             @if(auth()->user()->role === 'admin')
                 <a href="{{ route('admin.categories.index') }}">Categories</a>
+                <a href="{{ route('admin.orders.index') }}">Manage Orders</a>
             @endif
 
             @if(auth()->user()->role === 'customer')

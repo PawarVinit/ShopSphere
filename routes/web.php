@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 
 
 Route::get('/', [HomeController::class, 'index'])
@@ -59,12 +60,20 @@ Route::prefix('seller')
     });
 
 
-// Admin Routes
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')
+    ->name('admin.')
+    ->middleware(['auth', 'role:admin'])
+    ->group(function () {
 
-    Route::resource('categories', CategoryController::class);
+        Route::resource('categories', CategoryController::class);
 
-});
+        Route::get('/orders', [AdminOrderController::class, 'index'])
+            ->name('orders.index');
+
+        Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
+            ->name('orders.updateStatus');
+
+    });
 
 // Registration Routes
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
@@ -109,8 +118,14 @@ Route::get('/my-orders', [OrderController::class, 'myOrders'])
     ->middleware('auth')
     ->name('orders.index');
 
+    // Customer Order Details Route
+Route::get('/my-orders/{order}', [OrderController::class, 'show'])
+    ->middleware('auth')
+    ->name('orders.show');
+
     // Place Order Route
 Route::post('/checkout/place-order', [OrderController::class, 'placeOrder'])
     ->middleware('auth')
     ->name('checkout.place');
 
+    

@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 
+
 class OrderController extends Controller
 {
     public function checkout()
@@ -41,6 +42,19 @@ class OrderController extends Controller
         ->paginate(10);
 
     return view('orders.index', compact('orders'));
+}
+
+// Display individual order details
+public function show(Order $order)
+{
+    // Ensure customer can view only their own order
+    if ($order->user_id !== auth()->id()) {
+        abort(403);
+    }
+
+    $order->load('items.product');
+
+    return view('orders.show', compact('order'));
 }
 
     public function placeOrder(Request $request)
