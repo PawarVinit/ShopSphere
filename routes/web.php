@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
+use App\Http\Controllers\Admin\DashboardController;
 
 
 Route::get('/', [HomeController::class, 'index'])
@@ -65,6 +66,9 @@ Route::prefix('admin')
     ->middleware(['auth', 'role:admin'])
     ->group(function () {
 
+        Route::get('/dashboard', [DashboardController::class, 'index'])
+            ->name('dashboard');
+
         Route::resource('categories', CategoryController::class);
 
         Route::get('/orders', [AdminOrderController::class, 'index'])
@@ -103,14 +107,14 @@ Route::view('/seller/dashboard', 'dashboard.seller')
     ->middleware(['auth', 'role:seller'])
     ->name('seller.dashboard');
 
-// Admin Dashboard
-Route::view('/admin/dashboard', 'dashboard.admin')
-    ->middleware(['auth', 'role:admin'])
-    ->name('admin.dashboard');
+// // Admin Dashboard
+// Route::view('/admin/dashboard', 'dashboard.admin')
+//     ->middleware(['auth', 'role:admin'])
+//     ->name('admin.dashboard');
 
 // Checkout Route
 Route::get('/checkout', [OrderController::class, 'checkout'])
-    ->middleware('auth')
+    ->middleware('auth')    
     ->name('checkout');
 
     // Customer Order History Route

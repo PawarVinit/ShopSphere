@@ -10,6 +10,7 @@
             @endif
 
             @if(auth()->user()->role === 'admin')
+                <a href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
                 <a href="{{ route('admin.categories.index') }}">Categories</a>
                 <a href="{{ route('admin.orders.index') }}">Manage Orders</a>
             @endif
