@@ -4,6 +4,19 @@
 @section('title', 'Manage Orders - ShopSphere')
 
 @section('content')
+@if(session('success'))
+    <p style="color: green;">
+        {{ session('success') }}
+    </p>
+@endif
+
+@if($errors->any())
+    @foreach($errors->all() as $error)
+        <p style="color: red;">
+            {{ $error }}
+        </p>
+    @endforeach
+@endif
 
     <h2>Manage Customer Orders</h2>
 
@@ -35,6 +48,17 @@
             <p>
                 Shipping Address: {{ $order->shipping_address }}
             </p>
+            <h4>Ordered Products</h4>
+
+            @foreach($order->items as $item)
+                <div>
+                    <p>Product: {{ $item->product->name ?? 'Product unavailable' }}</p>
+                    <p>Quantity: {{ $item->quantity }}</p>
+                    <p>Price: ₹{{ $item->price }}</p>
+                    <p>Subtotal: ₹{{ $item->price * $item->quantity }}</p>
+                    <p>Seller Product Status: {{ ucfirst($item->status) }}</p>
+                </div>
+            @endforeach
 
             {{-- Update Order Status --}}
             <form action="{{ route('admin.orders.updateStatus', $order->id) }}" method="POST">
