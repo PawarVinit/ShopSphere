@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Seller\OrderController as SellerOrderController;
+use App\Http\Controllers\Admin\SellerController;
 
 
 Route::get('/', [HomeController::class, 'index'])
@@ -45,7 +46,7 @@ Route::delete('/cart/remove/{cart}', [CartController::class, 'destroy'])
 // Seller Routes
 Route::prefix('seller')
     ->name('seller.')
-    ->middleware(['auth', 'role:seller'])
+    ->middleware(['auth', 'role:seller', 'seller.approved'])
     ->group(function () {
 
         Route::resource('products', ProductController::class)
@@ -87,6 +88,12 @@ Route::prefix('admin')
         Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
             ->name('orders.updateStatus');
 
+        Route::get('/sellers', [SellerController::class, 'index'])
+            ->name('sellers.index');
+
+        Route::put('/sellers/{seller}/status', [SellerController::class, 'updateStatus'])
+            ->name('sellers.updateStatus');
+
     });
 
 // Registration Routes
@@ -113,13 +120,8 @@ Route::view('/customer/dashboard', 'dashboard.customer')
     ->name('customer.dashboard');
 
 Route::get('/seller/dashboard', [SellerDashboardController::class, 'index'])
-    ->middleware(['auth', 'role:seller'])
+    ->middleware(['auth', 'role:seller', 'seller.approved'])
     ->name('seller.dashboard');
-
-// // Admin Dashboard
-// Route::view('/admin/dashboard', 'dashboard.admin')
-//     ->middleware(['auth', 'role:admin'])
-//     ->name('admin.dashboard');
 
 // Checkout Route
 Route::get('/checkout', [OrderController::class, 'checkout'])
