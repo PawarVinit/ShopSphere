@@ -10,14 +10,25 @@ class OrderController extends Controller
 {
     // Display all customer orders
     public function index()
-    {
-        $orders = Order::with('user')
-            ->latest()
-            ->paginate(10);
+{
+    $sellerId = auth()->id();
 
-        return view('admin.orders.index', compact('orders'));
-    }
+    $orders = Order::whereHas('items.product', function ($query) use ($sellerId) {
+        $query->where('seller_id', $sellerId);
+    })
+    ->with([
+        'user',
+        'items' => function ($query) use ($sellerId) {
+            $query->whereHas('product', function ($productQuery) use ($sellerId) {
+                $productQuery->where('seller_id', $sellerId);
+            })->with('product');
+        }
+    ])
+    ->latest()
+    ->paginate(10);
 
+    return view('seller.orders.index', compact('orders'));
+}
     // Update customer order status
 public function updateStatus(Request $request, Order $order)
 {

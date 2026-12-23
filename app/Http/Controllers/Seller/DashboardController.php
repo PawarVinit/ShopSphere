@@ -9,7 +9,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $sellerId = auth()->id();
+        $sellerId = auth()->user()->sellerProfile->id;
 
         // Total Products
         $totalProducts = Product::where('seller_id', $sellerId)
