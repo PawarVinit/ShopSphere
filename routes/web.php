@@ -63,6 +63,11 @@ Route::prefix('seller')
             ProductController::class, 'destroy'
         ])->name('products.destroy')
           ->middleware('can:delete,product');
+
+        Route::put('/orders/items/{item}/status', [
+             SellerOrderController::class,
+            'updateItemStatus'
+            ])->name('orders.items.updateStatus');
     });
 
 

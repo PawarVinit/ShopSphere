@@ -1,8 +1,11 @@
 @extends('layouts.app')
-
 @section('title', 'My Customer Orders - ShopSphere')
-
 @section('content')
+@if($errors->any())
+    @foreach($errors->all() as $error)
+        <p style="color: red;">{{ $error }}</p>
+    @endforeach
+@endif
 
     <h2>Orders Containing My Products</h2>
 
@@ -24,20 +27,36 @@
                     <p>Quantity: {{ $item->quantity }}</p>
                     <p>Price: ₹{{ $item->price }}</p>
                     <p>Subtotal: ₹{{ $item->price * $item->quantity }}</p>
+                    <p>My Product Status: {{ ucfirst($item->status) }}</p>
+
+                <form action="{{ route('seller.orders.items.updateStatus', $item->id) }}" method="POST">
+                 @csrf
+                 @method('PUT')
+
+                <label>Update Status:</label>
+
+                <select name="status" required>
+                    <option value="processing" {{ $item->status == 'processing' ? 'selected' : '' }}>
+                        Processing
+                    </option>
+
+                    <option value="shipped" {{ $item->status == 'shipped' ? 'selected' : '' }}>
+                         Shipped
+                    </option>
+
+                    <option value="delivered" {{ $item->status == 'delivered' ? 'selected' : '' }}>
+                        Delivered
+                    </option>
+                </select>
+
+                    <button type="submit">Update Status</button>
+                </form>
                 </div>
-
             @endforeach
-
         </div>
-
         <hr>
-
     @empty
-
         <p>No orders found for your products.</p>
-
     @endforelse
-
     {{ $orders->links() }}
-
 @endsection

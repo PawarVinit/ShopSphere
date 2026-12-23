@@ -12,6 +12,7 @@ class OrderItem extends Model
         'product_id',
         'quantity',
         'price',
+        'status',
     ];
 
     // Order item belongs to an order
