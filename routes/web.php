@@ -11,6 +11,7 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Seller\DashboardController as SellerDashboardController;
 
 
 Route::get('/', [HomeController::class, 'index'])
@@ -102,8 +103,7 @@ Route::view('/customer/dashboard', 'dashboard.customer')
     ->middleware(['auth', 'role:customer'])
     ->name('customer.dashboard');
 
-// Seller Dashboard
-Route::view('/seller/dashboard', 'dashboard.seller')
+Route::get('/seller/dashboard', [SellerDashboardController::class, 'index'])
     ->middleware(['auth', 'role:seller'])
     ->name('seller.dashboard');
 
