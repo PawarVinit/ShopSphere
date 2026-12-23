@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Seller\DashboardController as SellerDashboardController;
 use App\Http\Controllers\Seller\OrderController as SellerOrderController;
 use App\Http\Controllers\Admin\SellerController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+
 
 
 Route::get('/', [HomeController::class, 'index'])
@@ -93,6 +95,12 @@ Route::prefix('admin')
 
         Route::put('/sellers/{seller}/status', [SellerController::class, 'updateStatus'])
             ->name('sellers.updateStatus');
+
+        Route::get('/products', [AdminProductController::class, 'index'])
+            ->name('products.index');
+
+        Route::put('/products/{product}/status', [AdminProductController::class,'updateStatus'])
+            ->name('products.updateStatus');
 
     });
 
