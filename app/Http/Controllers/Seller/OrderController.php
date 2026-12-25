@@ -39,16 +39,47 @@ class OrderController extends Controller
 }
 
     public function index()
-    {
-        $sellerId = auth()->user()->sellerProfile->id;
+{
+    $sellerId = auth()->user()->sellerProfile->id;
 
-        $orders = Order::whereHas('items.product', function ($query) use ($sellerId) {
-            $query->where('seller_id', $sellerId);
-        })
+    // Base query: Orders containing this seller's products
+    $sellerOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
+        $query->where('seller_id', $sellerId);
+    });
+
+    // Total Orders
+    $totalOrders = (clone $sellerOrders)->count();
+
+    // Orders by Status
+    $pendingOrders = (clone $sellerOrders)
+        ->where('status', 'pending')->count();
+
+    $processingOrders = (clone $sellerOrders)
+        ->where('status', 'processing')->count();
+
+    $shippedOrders = (clone $sellerOrders)
+        ->where('status', 'shipped')->count();
+
+    $deliveredOrders = (clone $sellerOrders)
+        ->where('status', 'delivered')->count();
+
+    $cancelledOrders = (clone $sellerOrders)
+        ->where('status', 'cancelled')->count();
+
+    // Paginated Orders
+    $orders = (clone $sellerOrders)
         ->with(['user', 'items.product'])
         ->latest()
         ->paginate(10);
 
-        return view('seller.orders.index', compact('orders'));
-    }
+    return view('seller.orders.index', compact(
+        'orders',
+        'totalOrders',
+        'pendingOrders',
+        'processingOrders',
+        'shippedOrders',
+        'deliveredOrders',
+        'cancelledOrders'
+    ));
+}
 }

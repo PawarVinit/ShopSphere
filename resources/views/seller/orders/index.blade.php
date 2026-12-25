@@ -8,7 +8,41 @@
 @endif
 
     <h2>Orders Containing My Products</h2>
+    <hr>
 
+<h3>My Order Summary</h3>
+
+<div>
+    <h4>Total Orders</h4>
+    <p>{{ $totalOrders }}</p>
+</div>
+
+<div>
+    <h4>Pending Orders</h4>
+    <p>{{ $pendingOrders }}</p>
+</div>
+
+<div>
+    <h4>Processing Orders</h4>
+    <p>{{ $processingOrders }}</p>
+</div>
+
+<div>
+    <h4>Shipped Orders</h4>
+    <p>{{ $shippedOrders }}</p>
+</div>
+
+<div>
+    <h4>Delivered Orders</h4>
+    <p>{{ $deliveredOrders }}</p>
+</div>
+
+<div>
+    <h4>Cancelled Orders</h4>
+    <p>{{ $cancelledOrders }}</p>
+</div>
+
+<hr>
     @forelse($orders as $order)
 
         <div>
