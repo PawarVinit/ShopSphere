@@ -178,4 +178,28 @@ $products = $query->paginate(10)->withQueryString();
         ->route('seller.products.index')
         ->with('success', 'Product deleted successfully!');
 }
+
+
+public function bulkUpdateStatus(Request $request)
+{
+    $validated = $request->validate([
+        'product_ids' => 'required|array|min:1',
+        'product_ids.*' => 'required|integer|exists:products,id',
+        'status' => 'required|in:active,inactive',
+    ]);
+
+    $sellerProfile = auth()->user()->sellerProfile;
+
+    $sellerProfile->products()
+        ->whereIn('id', $validated['product_ids'])
+        ->update([
+            'status' => $validated['status'],
+        ]);
+
+    return redirect()
+        ->route('seller.products.index')
+        ->with('success', 'Selected products updated successfully!');
+}
+
+
 }

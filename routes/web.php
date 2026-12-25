@@ -64,6 +64,17 @@ Route::prefix('seller')
     ->middleware(['auth', 'role:seller', 'seller.approved'])
     ->group(function () {
 
+    Route::put('/products/bulk-status', [
+         ProductController::class,
+        'bulkUpdateStatus'
+        ])->name('products.bulkStatus');
+
+        // Bulk Product Status Update
+        Route::put('/products/bulk-status', [
+            ProductController::class,
+                'bulkUpdateStatus'
+                ])->name('products.bulkStatus');
+
         Route::resource('products', ProductController::class)
             ->except(['update', 'destroy']);
 
@@ -140,7 +151,7 @@ Route::prefix('admin')
 
             // Admin Review Management
         Route::get('/reviews', [AdminReviewController::class, 'index'])
-            ->name('reviews.index');
+            ->name('reviews.index');    
 
         Route::delete('/reviews/{review}', [AdminReviewController::class,'destroy'])
             ->name('reviews.destroy');
