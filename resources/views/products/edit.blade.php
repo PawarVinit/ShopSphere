@@ -5,13 +5,19 @@
 @section('content')
 
     <h2>Edit Product</h2>
-
+    @if($errors->any())
+    <div style="color: red;">
+        @foreach($errors->all() as $error)
+            <p>{{ $error }}</p>
+        @endforeach
+    </div>
+@endif
     <form action="{{ route('seller.products.update', $product->id) }}"
           method="POST"
           enctype="multipart/form-data">
 
         @csrf
-        @method('PUT')
+        @method('PUT')  
 
         <label>Product Name</label>
         <input type="text" name="name"
@@ -50,8 +56,12 @@
         <br><br>
 
         <label>Stock</label>
+        @error('stock')
+            <p style="color: red;">{{ $message }}</p>
+        @enderror
         <input type="number" name="stock"
                value="{{ old('stock', $product->stock) }}">
+
 
         <label for="status">Product Status</label>
 

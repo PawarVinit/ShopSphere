@@ -29,7 +29,32 @@
 
     <h3>My Recent Products</h3>
     <hr>
+<hr>
 
+<h3>Product Stock Alerts</h3>
+
+<h4>Low Stock Products (1–5 items)</h4>
+
+@forelse($lowStockProducts as $product)
+    <p>
+        {{ $product->name }} -
+        Only {{ $product->stock }} left!
+    </p>
+@empty
+    <p>No low-stock products.</p>
+@endforelse
+
+<h4>Out of Stock Products</h4>
+
+@forelse($outOfStockProducts as $product)
+    <p>
+        {{ $product->name }} - Out of Stock
+    </p>
+@empty
+    <p>No out-of-stock products.</p>
+@endforelse
+
+<hr>
 <h3>My Sales Statistics</h3>
 
 <div>

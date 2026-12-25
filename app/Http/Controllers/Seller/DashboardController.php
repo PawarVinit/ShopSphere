@@ -32,6 +32,17 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+            // Low Stock Products
+        $lowStockProducts = Product::where('seller_id', $sellerId)
+            ->where('stock', '<=', 5)
+            ->where('stock', '>', 0)
+            ->get();
+
+        // Out of Stock Products
+        $outOfStockProducts = Product::where('seller_id', $sellerId)
+            ->where('stock', 0)
+            ->get();
+
         // Seller's Order Items
         $sellerItems = OrderItem::whereHas('product', function ($query) use ($sellerId) {
             $query->where('seller_id', $sellerId);
@@ -91,7 +102,9 @@ class DashboardController extends Controller
             'processingOrders',
             'shippedOrders',
             'deliveredOrders',
-            'cancelledOrders'
+            'cancelledOrders',
+            'lowStockProducts',
+            'outOfStockProducts'
         ));
     }
 }
