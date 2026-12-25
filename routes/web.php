@@ -21,6 +21,8 @@ use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\Admin\SalesReportController;
+use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
+
 
 
 
@@ -170,11 +172,12 @@ Route::post('/login', [LoginController::class, 'login'])
 
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
-
-// Customer Dashboard
-Route::view('/customer/dashboard', 'dashboard.customer')
-    ->middleware(['auth', 'role:customer'])
-    ->name('customer.dashboard');
+    
+Route::get('/customer/dashboard', [
+    CustomerDashboardController::class,
+    'index'
+])->middleware(['auth', 'role:customer'])
+  ->name('customer.dashboard');
 
 // Seller Dashboard
 Route::get('/seller/dashboard', [
