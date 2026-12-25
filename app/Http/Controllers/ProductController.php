@@ -156,7 +156,7 @@ $products = $query->paginate(10)->withQueryString();
     $product->update($validated);
 
     return redirect()
-        ->route('seller.products.ind    ex')
+        ->route('seller.products.index')
         ->with('success', 'Product updated successfully!');
 }
 

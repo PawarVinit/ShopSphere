@@ -45,14 +45,20 @@
         <textarea name="description">{{ old('description', $product->description) }}</textarea>
 
         <br><br>
+<label>Price</label>
 
-        <label>Price</label>
-        <input type="number" step="0.01" name="price"
-               value="{{ old('price', $product->price) }}">
+<input
+    type="number"
+    step="0.01"
+    min="0"
+    name="price"
+    value="{{ old('price', $product->price) }}"
+    required
+>
 
-        @error('price')
-        <p style="color: red;">{{ $message }}</p>
-        @enderror
+@error('price')
+    <p style="color: red;">{{ $message }}</p>
+@enderror
         <br><br>
 
         <label>Stock</label>
