@@ -24,6 +24,13 @@ class OrderController extends Controller
         403
     );
 
+    // Prevent status updates for cancelled orders
+    abort_if(
+        !$item->order || $item->order->status === 'cancelled',
+        403,
+        'Cannot update items from a cancelled order.'
+);
+
     $item->update([
         'status' => $validated['status'],
     ]);

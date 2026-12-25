@@ -7,11 +7,7 @@
     @include('partials.header')
     <main>
     {{-- Error Message --}}
-    @if(session('error'))
-        <div style="color: red; margin: 10px 0;">
-            {{ session('error') }}
-        </div>
-    @endif
+
     @yield('content')
     </main>
     <footer>

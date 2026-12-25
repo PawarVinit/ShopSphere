@@ -48,4 +48,12 @@
 
     <a href="{{ route('seller.products.index') }}">Manage My Products</a>
 
-@endsection 
+<hr>
+
+<h3>My Public Store</h3>
+
+<a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
+    View My Public Store
+</a>
+
+@endsection

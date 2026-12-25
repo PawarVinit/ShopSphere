@@ -1,34 +1,93 @@
+
 @extends('layouts.app')
 
-@section('title', 'Manage Products - ShopSphere')
+@section('title', 'Manage Categories - ShopSphere')
 
 @section('content')
-@if(session('success'))
-    <p style="color: green;">
-        {{ session('success') }}
-    </p>
-@endif
 
-    <h2>Manage All Products</h2>
+    <h2>Manage Categories</h2>
 
-    @forelse($products as $product)
+    {{-- Success Message --}}
+    @if(session('success'))
+        <p style="color: green;">
+            {{ session('success') }}
+        </p>
+    @endif
+
+    {{-- Error Message --}}
+    @if(session('error'))
+        <p style="color: red;">
+            {{ session('error') }}
+        </p>
+    @endif
+
+    {{-- Category Search --}}
+    <h3>All Categories</h3>
+
+    <form action="{{ route('admin.categories.index') }}" method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search category..."
+            value="{{ request('search') }}"
+        >
+
+        <button type="submit">Search</button>
+
+        <a href="{{ route('admin.categories.index') }}">Clear</a>
+    </form>
+
+    <hr>
+
+    {{-- Category List --}}
+    @forelse($categories as $category)
 
         <div>
-            <h3>{{ $product->name }}</h3>
+            <p>
+                <strong>Name:</strong>
+                {{ $category->name }}
+            </p>
 
-            <p>Price: ₹{{ $product->price }}</p>
-            <p>Stock: {{ $product->stock }}</p>
-            <p>Category: {{ $product->category->name ?? 'N/A' }}</p>
-            <p>Seller: {{ $product->seller->store_name ?? 'N/A' }}</p>
-            <p>Owner: {{ $product->seller->user->name ?? 'N/A' }}</p>
-            <p>Status: {{ ucfirst($product->status) }}</p>
-            <form action="{{ route('admin.products.updateStatus', $product->id) }}" method="POST">
+            <p>
+                <strong>Description:</strong>
+                {{ $category->description ?? 'N/A' }}
+            </p>
+
+            {{-- Category Status --}}
+            <p>
+                <strong>Status:</strong>
+                {{ ucfirst($category->status) }}
+            </p>
+
+            {{-- Activate / Deactivate --}}
+            <form
+                action="{{ route('admin.categories.updateStatus', $category->id) }}"
+                method="POST"
+            >
                 @csrf
                 @method('PUT')
 
-                <button type="submit">
-                    {{ $product->status === 'active' ? 'Deactivate' : 'Activate' }}
-                </button>
+                @if($category->status === 'active')
+                    <button type="submit" name="status" value="inactive">
+                        Deactivate
+                    </button>
+                @else
+                    <button type="submit" name="status" value="active">
+                        Activate
+                    </button>
+                @endif
+            </form>
+
+            {{-- Delete Category --}}
+            <form
+                action="{{ route('admin.categories.destroy', $category->id) }}"
+                method="POST"
+                onsubmit="return confirm('Are you sure you want to delete this category?')"
+            >
+                @csrf
+                @method('DELETE')
+
+                <button type="submit">Delete Category</button>
             </form>
 
         </div>
@@ -36,9 +95,9 @@
         <hr>
 
     @empty
-        <p>No products found.</p>
+        <p>No categories found.</p>
     @endforelse
 
-    {{ $products->links() }}
+
 
 @endsection

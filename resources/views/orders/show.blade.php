@@ -7,7 +7,10 @@
     <h2>Order Details</h2>
 
     <h3>Order #{{ $order->id }}</h3>
-
+    <p>
+        Order Date:
+        {{ $order->created_at->format('d M Y, h:i A') }}
+    </p>
     <h3>Order Tracking</h3>
 
 <p>

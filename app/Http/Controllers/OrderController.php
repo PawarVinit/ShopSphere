@@ -26,20 +26,38 @@ class OrderController extends Controller
 
         $total = 0;
 
-        foreach ($carts as $cart) {
-            $total += $cart->product->price * $cart->quantity;
-        }
+       foreach ($carts as $cart) {
+    if (!$cart->product || $cart->product->status !== 'active') {
+        return redirect()
+            ->route('cart.index')
+            ->with('error', 'A product in your cart is no longer available.');
+    }
+
+    $total += $cart->product->price * $cart->quantity;
+}
 
         return view('orders.checkout', compact('carts', 'total'));
     }
 
-    // Display customer's order history
-    public function myOrders()
+
+// Display customer's order history with status filter
+public function myOrders(Request $request)
 {
-    $orders = Order::where('user_id', auth()->id())
-        ->with('items.product')
-        ->latest()
-        ->paginate(10);
+    $query = Order::where('user_id', auth()->id())
+        ->with('items.product');
+
+    // Filter orders by status
+    if ($request->filled('status')) {
+        $request->validate([
+            'status' => 'in:pending,processing,shipped,delivered,cancelled',
+        ]);
+
+        $query->where('status', $request->status);
+    }
+
+    $orders = $query->latest()
+        ->paginate(10)
+        ->withQueryString();
 
     return view('orders.index', compact('orders'));
 }
@@ -73,6 +91,7 @@ public function show(Order $order)
             ->with('error', 'Your cart is empty!');
     }
 
+    try {
     DB::transaction(function () use ($carts, $validated) {
 
         $total = 0;
@@ -116,11 +135,67 @@ public function show(Order $order)
             $product->decrement('stock', $cart->quantity);
         }
 
-        Cart::where('user_id', auth()->id())->delete();
+                Cart::where('user_id', auth()->id())->delete();
     });
 
+} catch (\Exception $e) {
+    return redirect()
+        ->route('cart.index')
+        ->with('error', $e->getMessage());
+}
     return redirect()
         ->route('cart.index')
         ->with('success', 'Order placed successfully!');
 }
+
+
+    // Cancel customer's own order and restore stock
+    public function cancel(Order $order)
+    {
+        $cancelled = DB::transaction(function () use ($order) {
+
+            $lockedOrder = Order::where('id', $order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            // Customer can cancel only their own order
+            abort_unless(
+                $lockedOrder->user_id === auth()->id(),
+                403
+            );
+
+            // Only pending or processing orders can be cancelled
+            if (!in_array($lockedOrder->status, ['pending', 'processing'])) {
+                return false;
+            }
+
+            foreach ($lockedOrder->items as $item) {
+                $product = Product::where('id', $item->product_id)
+                    ->lockForUpdate()
+                    ->first();
+
+                if ($product) {
+                    $product->increment('stock', $item->quantity);
+                }
+            }
+
+            $lockedOrder->update([
+                'status' => 'cancelled',
+            ]);
+
+            return true;
+        });
+
+        if (!$cancelled) {
+            return back()->with(
+                'error',
+                'This order can no longer be cancelled.'
+            );
+        }
+
+        return redirect()
+            ->route('orders.index')
+            ->with('success', 'Order cancelled and product stock restored!');
+    }
+
 }

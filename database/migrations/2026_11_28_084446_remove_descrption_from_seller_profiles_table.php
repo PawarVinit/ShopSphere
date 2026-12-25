@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,20 +7,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::table('seller_profiles', function (Blueprint $table) {
-        $table->dropColumn('descrption');
-    });
-}
+    {
+        if (Schema::hasColumn('seller_profiles', 'descrption')) {
+            Schema::table('seller_profiles', function (Blueprint $table) {
+                $table->dropColumn('descrption');
+            });
+        }
+    }
 
-public function down(): void
-{
-    Schema::table('seller_profiles', function (Blueprint $table) {
-        $table->text('descrption')->nullable();
-    });
-}
+    public function down(): void
+    {
+        if (!Schema::hasColumn('seller_profiles', 'descrption')) {
+            Schema::table('seller_profiles', function (Blueprint $table) {
+                $table->text('descrption')->nullable();
+            });
+        }
+    }
 };

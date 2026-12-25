@@ -19,8 +19,33 @@
 @endif
 
     <h2>Manage Customer Orders</h2>
+    {{-- Order Search and Status Filter --}}
+<form action="{{ route('admin.orders.index') }}" method="GET">
 
-    @forelse($orders as $order)
+    <label>Search Orders:</label>
+    <input
+        type="text"
+        name="search"
+        value="{{ request('search') }}"
+        placeholder="Order ID, customer name or email"
+    >
+
+    <label>Filter by Status:</label>
+    <select name="status">
+        <option value="">All Orders</option>
+        <option value="pending" {{ request('status') == 'pending' ? 'selected' : '' }}>Pending</option>
+        <option value="processing" {{ request('status') == 'processing' ? 'selected' : '' }}>Processing</option>
+        <option value="shipped" {{ request('status') == 'shipped' ? 'selected' : '' }}>Shipped</option>
+        <option value="delivered" {{ request('status') == 'delivered' ? 'selected' : '' }}>Delivered</option>
+        <option value="cancelled" {{ request('status') == 'cancelled' ? 'selected' : '' }}>Cancelled</option>
+    </select>
+
+    <button type="submit">Search / Filter</button>
+
+    <a href="{{ route('admin.orders.index') }}">Clear</a>
+
+</form>
+        @forelse($orders as $order)
 
         <div>
             <h3>Order #{{ $order->id }}</h3>
@@ -78,6 +103,17 @@
                 <button type="submit">Update Status</button>
 
             </form>
+                {{-- Cancel Order --}}
+                @if(in_array($order->status, ['pending', 'processing']))
+                <form action="{{ route('admin.orders.cancel', $order->id) }}"
+                method="POST"
+                 onsubmit="return confirm('Are you sure you want to cancel this order?')">
+
+            @csrf
+
+        <button type="submit">Cancel Order</button>
+    </form>
+@endif
 
         </div>
 

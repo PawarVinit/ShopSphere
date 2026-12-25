@@ -93,7 +93,15 @@
             <h3>{{ $product->name }}</h3>
 
             <p>Price: ₹{{ $product->price }}</p>
-
+            <p>
+             Rating:
+                @if($product->reviewCount() > 0)
+                {{ $product->averageRating() }} / 5
+                ({{ $product->reviewCount() }} reviews)
+            @else
+                No ratings yet
+            @endif
+            </p>
             <p>{{ $product->description }}</p>
 
             <a href="{{ route('products.show', $product->id) }}">

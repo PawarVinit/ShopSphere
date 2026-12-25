@@ -23,6 +23,7 @@
             @foreach($order->items as $item)
 
                 <div>
+
                     <p>Product: {{ $item->product->name ?? 'Product unavailable' }}</p>
                     <p>Quantity: {{ $item->quantity }}</p>
                     <p>Price: ₹{{ $item->price }}</p>

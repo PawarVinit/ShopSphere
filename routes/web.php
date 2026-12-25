@@ -15,23 +15,33 @@ use App\Http\Controllers\Seller\DashboardController as SellerDashboardController
 use App\Http\Controllers\Seller\OrderController as SellerOrderController;
 use App\Http\Controllers\Admin\SellerController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
+use App\Http\Controllers\Seller\ProfileController;
+use App\Http\Controllers\StorefrontController;
+use App\Http\Controllers\ReviewController;
+use App\Http\Controllers\WishlistController;
 
 
+// Home Routes
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/', [HomeController::class, 'index'])
-    ->name('home');
+Route::get('/shopsphere', [HomeController::class, 'index']);
 
-Route::get('/shopsphere',[HomeController::class,'index']);
-
+// Product Details
 Route::get('/products/{product}', [HomeController::class, 'show'])
     ->name('products.show');
+
+// Public Seller Storefront
+Route::get('/store/{sellerProfile}', [
+    StorefrontController::class,
+    'show'
+])->name('storefront.show');
 
 // Cart Routes
 Route::post('/cart/add/{product}', [CartController::class, 'addToCart'])
     ->middleware('auth')
     ->name('cart.add');
 
-// Update Cart Route
 Route::put('/cart/update/{cart}', [CartController::class, 'update'])
     ->middleware('auth')
     ->name('cart.update');
@@ -40,7 +50,6 @@ Route::get('/cart', [CartController::class, 'index'])
     ->middleware('auth')
     ->name('cart.index');
 
-// Remove Cart Route
 Route::delete('/cart/remove/{cart}', [CartController::class, 'destroy'])
     ->middleware('auth')
     ->name('cart.destroy');
@@ -56,24 +65,33 @@ Route::prefix('seller')
 
         Route::get('/orders', [SellerOrderController::class, 'index'])
             ->name('orders.index');
-        
+
         Route::put('/products/{product}', [
-            ProductController::class, 'update'
+            ProductController::class,
+            'update'
         ])->name('products.update')
           ->middleware('can:update,product');
 
         Route::delete('/products/{product}', [
-            ProductController::class, 'destroy'
+            ProductController::class,
+            'destroy'
         ])->name('products.destroy')
           ->middleware('can:delete,product');
 
         Route::put('/orders/items/{item}/status', [
-             SellerOrderController::class,
+            SellerOrderController::class,
             'updateItemStatus'
-            ])->name('orders.items.updateStatus');
+        ])->name('orders.items.updateStatus');
+
+        // Seller Profile Routes
+        Route::get('/profile', [ProfileController::class, 'edit'])
+            ->name('profile.edit');
+
+        Route::put('/profile', [ProfileController::class, 'update'])
+            ->name('profile.update');
     });
 
-
+// Admin Routes
 Route::prefix('admin')
     ->name('admin.')
     ->middleware(['auth', 'role:admin'])
@@ -84,24 +102,50 @@ Route::prefix('admin')
 
         Route::resource('categories', CategoryController::class);
 
+        Route::put('/categories/{category}/status', [
+            CategoryController::class,
+            'updateStatus'
+        ])->name('categories.updateStatus');
+
         Route::get('/orders', [AdminOrderController::class, 'index'])
             ->name('orders.index');
 
-        Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
-            ->name('orders.updateStatus');
+        Route::put('/orders/{order}/status', [
+            AdminOrderController::class,
+            'updateStatus'
+        ])->name('orders.updateStatus');
+
+        Route::post('/orders/{order}/cancel', [AdminOrderController::class, 'cancel'])
+             ->name('orders.cancel');
+
 
         Route::get('/sellers', [SellerController::class, 'index'])
             ->name('sellers.index');
 
-        Route::put('/sellers/{seller}/status', [SellerController::class, 'updateStatus'])
-            ->name('sellers.updateStatus');
+        Route::put('/sellers/{seller}/status', [
+            SellerController::class,
+            'updateStatus'
+        ])->name('sellers.updateStatus');
 
         Route::get('/products', [AdminProductController::class, 'index'])
             ->name('products.index');
 
-        Route::put('/products/{product}/status', [AdminProductController::class,'updateStatus'])
-            ->name('products.updateStatus');
+            // Admin Review Management
+        Route::get('/reviews', [AdminReviewController::class, 'index'])
+            ->name('reviews.index');
 
+        Route::delete('/reviews/{review}', [AdminReviewController::class,'destroy'])
+            ->name('reviews.destroy');
+
+        Route::put('/products/{product}/status', [
+            AdminProductController::class,
+            'updateStatus'
+        ])->name('products.updateStatus');
+
+        Route::put('/products/{product}/approval', [
+            AdminProductController::class,
+            'updateApprovalStatus'
+        ])->name('products.updateApprovalStatus');
     });
 
 // Registration Routes
@@ -110,7 +154,6 @@ Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
 
 Route::post('/register', [RegisterController::class, 'register'])
     ->name('register.store');
-
 
 // Login Routes
 Route::get('/login', [LoginController::class, 'showLoginForm'])
@@ -127,28 +170,56 @@ Route::view('/customer/dashboard', 'dashboard.customer')
     ->middleware(['auth', 'role:customer'])
     ->name('customer.dashboard');
 
-Route::get('/seller/dashboard', [SellerDashboardController::class, 'index'])
-    ->middleware(['auth', 'role:seller', 'seller.approved'])
-    ->name('seller.dashboard');
+// Seller Dashboard
+Route::get('/seller/dashboard', [
+    SellerDashboardController::class,
+    'index'
+])->middleware(['auth', 'role:seller', 'seller.approved'])
+  ->name('seller.dashboard');
 
-// Checkout Route
+// Checkout
 Route::get('/checkout', [OrderController::class, 'checkout'])
-    ->middleware('auth')    
+    ->middleware('auth')
     ->name('checkout');
 
-    // Customer Order History Route
+// Customer Order History
 Route::get('/my-orders', [OrderController::class, 'myOrders'])
     ->middleware('auth')
     ->name('orders.index');
 
-    // Customer Order Details Route
+// Customer Order Details
 Route::get('/my-orders/{order}', [OrderController::class, 'show'])
     ->middleware('auth')
     ->name('orders.show');
 
-    // Place Order Route
+Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])
+    ->name('orders.cancel');
+
+    // Customer Reviews
+Route::middleware('auth')->group(function () {
+
+    Route::post('/products/{product}/reviews', [
+        ReviewController::class,
+        'store'
+    ])->name('reviews.store');
+
+});
+
+// Customer Wishlist
+Route::middleware(['auth', 'role:customer'])->group(function () {
+
+    Route::get('/wishlist', [WishlistController::class, 'index'])
+        ->name('wishlist.index');
+
+    Route::post('/wishlist/{product}', [WishlistController::class, 'store'])
+        ->name('wishlist.store');
+
+    Route::delete('/wishlist/{wishlist}', [WishlistController::class, 'destroy'])
+        ->name('wishlist.destroy');
+
+});
+
+// Place Order
 Route::post('/checkout/place-order', [OrderController::class, 'placeOrder'])
     ->middleware('auth')
     ->name('checkout.place');
-
-    

@@ -47,10 +47,21 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
 
-        
+
     }
-    public function orders(): HasMany
+    public function orders()
 {
     return $this->hasMany(Order::class);
+}
+
+// Customer has many reviews
+public function reviews()
+{
+    return $this->hasMany(Review::class);
+}
+
+public function wishlists()
+{
+    return $this->hasMany(Wishlist::class);
 }
 }

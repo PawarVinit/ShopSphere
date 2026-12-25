@@ -10,7 +10,8 @@ class HomeController extends Controller
 {
     public function index(Request $request)
 {
-    $query = Product::where('status', 'active');
+    $query = Product::where('status', 'active')
+    ->where('approval_status', 'approved');
 
     // Search by product name
     if ($request->filled('search')) {
@@ -50,12 +51,50 @@ class HomeController extends Controller
     return view('home', compact('products', 'categories'));
 }
 
-    public function show(Product $product)
+  public function show(Product $product)
 {
-    if ($product->status !== 'active') {
+    if (
+        $product->status !== 'active' ||
+        $product->approval_status !== 'approved'
+    ) {
         abort(404);
     }
 
-    return view('products.show', compact('product'));
+    // Get product reviews with customer names
+    $reviews = $product->reviews()
+        ->with('user')
+        ->latest()
+        ->get();
+
+    $existingReview = null;
+    $canReview = false;
+
+    if (
+        auth()->check() &&
+        auth()->user()->role === 'customer'
+    ) {
+        // Check whether customer already reviewed
+        $existingReview = $product->reviews()
+            ->where('user_id', auth()->id())
+            ->first();
+
+        // Check completed purchase
+        $hasPurchased = \App\Models\Order::where('user_id', auth()->id())
+            ->where('status', 'delivered')
+            ->where('payment_status', 'paid')
+            ->whereHas('items', function ($query) use ($product) {
+                $query->where('product_id', $product->id);
+            })
+            ->exists();
+
+        $canReview = $hasPurchased && !$existingReview;
+    }
+
+    return view('products.show', compact(
+        'product',
+        'reviews',
+        'existingReview',
+        'canReview'
+    ));
 }
 }

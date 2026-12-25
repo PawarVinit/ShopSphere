@@ -54,7 +54,7 @@ switch ($sort) {
 }
 
 $products = $query->paginate(10)->withQueryString();
-    $categories = Category::all();
+    $categories = Category::where('status', 'active')->get();
 
     return view('products.index', compact('products', 'categories'));
 }
@@ -64,7 +64,7 @@ $products = $query->paginate(10)->withQueryString();
      */
     public function create()
     {
-    $categories = Category::all();
+    $categories = Category::where('status', 'active')->get();
 
     return view('products.create', compact('categories'));
     }
@@ -81,6 +81,8 @@ $products = $query->paginate(10)->withQueryString();
     $validated['slug']=\Illuminate\Support\Str::slug($validated['name']);
 
     $validated['seller_id']=$sellerProfile->id;
+
+    $validated['approval_status'] = 'pending';
 
     if($request->hasFile('image')){
         $validated['image']=$request->file('image')
@@ -109,7 +111,7 @@ $products = $query->paginate(10)->withQueryString();
 {
     $this->authorize('update', $product);
 
-    $categories = Category::all();
+    $categories = Category::where('status', 'active')->get();
 
     return view('products.edit', compact('product', 'categories'));
 }
