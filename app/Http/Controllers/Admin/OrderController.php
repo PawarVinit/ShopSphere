@@ -48,6 +48,17 @@ public function index(Request $request)
     return view('admin.orders.index', compact('orders'));
 }
 
+// Display complete details of a customer order
+public function show(Order $order)
+{
+    $order->load([
+        'user',
+        'items.product'
+    ]);
+
+    return view('admin.orders.show', compact('order'));
+}
+
     // Update customer order status
     public function updateStatus(Request $request, Order $order)
     {

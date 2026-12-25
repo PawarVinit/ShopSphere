@@ -110,13 +110,14 @@ Route::prefix('admin')
         Route::get('/orders', [AdminOrderController::class, 'index'])
             ->name('orders.index');
 
-        Route::put('/orders/{order}/status', [
-            AdminOrderController::class,
-            'updateStatus'
-        ])->name('orders.updateStatus');
+        Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
+            ->name('orders.show');
+
+        Route::put('/orders/{order}/status', [AdminOrderController::class,'updateStatus'])
+            ->name('orders.updateStatus');
 
         Route::post('/orders/{order}/cancel', [AdminOrderController::class, 'cancel'])
-             ->name('orders.cancel');
+            ->name('orders.cancel');
 
 
         Route::get('/sellers', [SellerController::class, 'index'])

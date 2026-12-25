@@ -103,13 +103,19 @@
                 <button type="submit">Update Status</button>
 
             </form>
-                {{-- Cancel Order --}}
-                @if(in_array($order->status, ['pending', 'processing']))
-                <form action="{{ route('admin.orders.cancel', $order->id) }}"
-                method="POST"
-                 onsubmit="return confirm('Are you sure you want to cancel this order?')">
 
-            @csrf
+        {{-- View Order Details --}}
+        <a href="{{ route('admin.orders.show', $order->id) }}">
+            View Details
+        </a>
+
+        {{-- Cancel Order --}}
+        @if(in_array($order->status, ['pending', 'processing']))
+        <form action="{{ route('admin.orders.cancel', $order->id) }}"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to cancel this order?')">
+
+        @csrf
 
         <button type="submit">Cancel Order</button>
     </form>
