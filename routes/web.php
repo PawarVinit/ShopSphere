@@ -20,6 +20,8 @@ use App\Http\Controllers\Seller\ProfileController;
 use App\Http\Controllers\StorefrontController;
 use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\WishlistController;
+use App\Http\Controllers\Admin\SalesReportController;
+
 
 
 // Home Routes
@@ -99,6 +101,9 @@ Route::prefix('admin')
 
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        Route::get('/sales-reports', [SalesReportController::class, 'index'])
+            ->name('sales-reports.index');
 
         Route::resource('categories', CategoryController::class);
 

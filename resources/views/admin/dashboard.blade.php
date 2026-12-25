@@ -58,7 +58,7 @@
     <h4>Cancelled Orders</h4>
     <p>{{ $cancelledOrders }}</p>
 </div>
-    
+
     <div>
         <h4>Total Sales Revenue</h4>
         <p>₹{{ number_format($totalRevenue, 2) }}</p>
@@ -106,6 +106,11 @@
         <a href="{{ route('admin.orders.index') }}">
             Manage Orders
         </a>
+    </li>
+    <li>
+    <a href="{{ route('admin.sales-reports.index') }}">
+        View Sales Reports
+    </a>
     </li>
 </ul>
 
