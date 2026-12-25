@@ -30,6 +30,35 @@
         <p>{{ $totalOrders }}</p>
     </div>
 
+    <hr>
+
+<h3>Order Status Statistics</h3>
+
+<div>
+    <h4>Pending Orders</h4>
+    <p>{{ $pendingOrders }}</p>
+</div>
+
+<div>
+    <h4>Processing Orders</h4>
+    <p>{{ $processingOrders }}</p>
+</div>
+
+<div>
+    <h4>Shipped Orders</h4>
+    <p>{{ $shippedOrders }}</p>
+</div>
+
+<div>
+    <h4>Delivered Orders</h4>
+    <p>{{ $deliveredOrders }}</p>
+</div>
+
+<div>
+    <h4>Cancelled Orders</h4>
+    <p>{{ $cancelledOrders }}</p>
+</div>
+    
     <div>
         <h4>Total Sales Revenue</h4>
         <p>₹{{ number_format($totalRevenue, 2) }}</p>

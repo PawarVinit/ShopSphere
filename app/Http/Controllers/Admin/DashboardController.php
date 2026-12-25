@@ -23,7 +23,18 @@ class DashboardController extends Controller
         // Total Orders
         $totalOrders = Order::count();
 
-        // Total Sales Revenue
+        // Order Status Statistics
+        $pendingOrders = Order::where('status', 'pending')->count();
+
+        $processingOrders = Order::where('status', 'processing')->count();
+
+        $shippedOrders = Order::where('status', 'shipped')->count();
+
+        $deliveredOrders = Order::where('status', 'delivered')->count();
+
+        $cancelledOrders = Order::where('status', 'cancelled')->count();
+
+        // Total Sales Revenue (Paid Orders)
         $totalRevenue = Order::where('payment_status', 'paid')
             ->sum('total_amount');
 
@@ -38,6 +49,11 @@ class DashboardController extends Controller
             'totalSellers',
             'totalProducts',
             'totalOrders',
+            'pendingOrders',
+            'processingOrders',
+            'shippedOrders',
+            'deliveredOrders',
+            'cancelledOrders',
             'totalRevenue',
             'recentOrders'
         ));
