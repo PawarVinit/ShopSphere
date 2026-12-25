@@ -5,13 +5,13 @@
 @section('content')
 
     <h2>Edit Product</h2>
-    @if($errors->any())
-    <div style="color: red;">
-        @foreach($errors->all() as $error)
-            <p>{{ $error }}</p>
-        @endforeach
-    </div>
-@endif
+        @if($errors->any())
+            <div style="color: red;">
+                @foreach($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
     <form action="{{ route('seller.products.update', $product->id) }}"
           method="POST"
           enctype="multipart/form-data">

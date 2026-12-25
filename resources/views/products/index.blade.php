@@ -11,13 +11,13 @@
     </p>
     @endif
     @if($errors->any())
-    <div style="color: red;">
-        @foreach($errors->all() as $error)
-            <p>{{ $error }}</p>
-        @endforeach
-    </div>
-@endif
-    <form action="{{ route('seller.products.index') }}" method="GET">
+        <div style="color: red;">
+            @foreach($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
+        </div>
+    @endif
+   <form action="{{ route('seller.products.index') }}" method="GET">
 
     <input
         type="text"
@@ -25,18 +25,36 @@
         placeholder="Search product..."
         value="{{ request('search') }}"
     >
+<select name="category_id">
+    <option value="">All Categories</option>
 
-    <select name="category_id">
-        <option value="">All Categories</option>
+    @foreach($categories as $category)
+        <option value="{{ $category->id }}"
+            {{ request('category_id') == $category->id ? 'selected' : '' }}>
+            {{ $category->name }}
+        </option>
+    @endforeach
+</select>
 
-        @foreach($categories as $category)
-            <option value="{{ $category->id }}"
-                {{ request('category_id') == $category->id ? 'selected' : '' }}>
-                {{ $category->name }}
-            </option>
-        @endforeach
-    </select>
+<select name="stock_status">
+    <option value="">All Stock Levels</option>
 
+    <option value="in_stock"
+        {{ request('stock_status') == 'in_stock' ? 'selected' : '' }}>
+        In Stock
+    </option>
+
+    <option value="low_stock"
+        {{ request('stock_status') == 'low_stock' ? 'selected' : '' }}>
+        Low Stock
+    </option>
+
+    <option value="out_of_stock"
+        {{ request('stock_status') == 'out_of_stock' ? 'selected' : '' }}>
+        Out of Stock
+    </option>
+</select>
+        
     <button type="submit">Search / Filter</button>
     <select name="sort">
     <option value="latest" {{ request('sort', 'latest') == 'latest' ? 'selected' : '' }}>

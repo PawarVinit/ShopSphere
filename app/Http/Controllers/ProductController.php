@@ -33,6 +33,19 @@ class ProductController extends Controller
         $query->where('category_id', $request->category_id);
     }
 
+    // Filter products by stock level
+    if ($request->stock_status === 'in_stock') {
+        $query->where('stock', '>', 5);
+    }
+
+    if ($request->stock_status === 'low_stock') {
+        $query->whereBetween('stock', [1, 5]);
+    }
+
+    if ($request->stock_status === 'out_of_stock') {
+        $query->where('stock', 0);
+    }
+
 $sort = $request->get('sort', 'latest');
 
 switch ($sort) {
@@ -143,7 +156,7 @@ $products = $query->paginate(10)->withQueryString();
     $product->update($validated);
 
     return redirect()
-        ->route('seller.products.index')
+        ->route('seller.products.ind    ex')
         ->with('success', 'Product updated successfully!');
 }
 
