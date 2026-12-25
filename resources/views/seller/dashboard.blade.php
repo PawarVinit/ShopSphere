@@ -28,7 +28,55 @@
     <hr>
 
     <h3>My Recent Products</h3>
+    <hr>
 
+<h3>My Sales Statistics</h3>
+
+<div>
+    <h4>Total Revenue</h4>
+    <p>₹{{ number_format($totalRevenue, 2) }}</p>
+</div>
+
+<div>
+    <h4>Total Orders</h4>
+    <p>{{ $totalOrders }}</p>
+</div>
+
+<div>
+    <h4>Total Products Sold</h4>
+    <p>{{ $totalProductsSold }}</p>
+</div>
+
+<hr>
+
+<h3>My Order Status Statistics</h3>
+
+<div>
+    <h4>Pending Orders</h4>
+    <p>{{ $pendingOrders }}</p>
+</div>
+
+<div>
+    <h4>Processing Orders</h4>
+    <p>{{ $processingOrders }}</p>
+</div>
+
+<div>
+    <h4>Shipped Orders</h4>
+    <p>{{ $shippedOrders }}</p>
+</div>
+
+<div>
+    <h4>Delivered Orders</h4>
+    <p>{{ $deliveredOrders }}</p>
+</div>
+
+<div>
+    <h4>Cancelled Orders</h4>
+    <p>{{ $cancelledOrders }}</p>
+</div>
+
+<hr>
     @forelse($recentProducts as $product)
 
         <div>
@@ -54,6 +102,6 @@
 
 <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
     View My Public Store
-</a>
+</a>    
 
 @endsection

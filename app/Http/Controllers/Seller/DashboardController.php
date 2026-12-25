@@ -1,9 +1,10 @@
 <?php
 
 namespace App\Http\Controllers\Seller;
-
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Models\Order;
+use App\Models\OrderItem;
 
 class DashboardController extends Controller
 {
@@ -31,11 +32,66 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        // Seller's Order Items
+        $sellerItems = OrderItem::whereHas('product', function ($query) use ($sellerId) {
+            $query->where('seller_id', $sellerId);
+        });
+
+        // Total Products Sold
+        $totalProductsSold = (clone $sellerItems)->sum('quantity');
+
+        // Total Revenue from Paid Orders
+        $totalRevenue = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid');
+            })
+            ->selectRaw('COALESCE(SUM(price * quantity), 0) as revenue')
+            ->value('revenue');
+
+        // Total Orders Containing Seller Products
+        $totalOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
+            $query->where('seller_id', $sellerId);
+        })->count();
+
+        // Orders Grouped by Status
+        $pendingOrders = Order::where('status', 'pending')
+            ->whereHas('items.product', function ($query) use ($sellerId) {
+                $query->where('seller_id', $sellerId);
+            })->count();
+
+        $processingOrders = Order::where('status', 'processing')
+            ->whereHas('items.product', function ($query) use ($sellerId) {
+                $query->where('seller_id', $sellerId);
+            })->count();
+
+        $shippedOrders = Order::where('status', 'shipped')
+            ->whereHas('items.product', function ($query) use ($sellerId) {
+                $query->where('seller_id', $sellerId);
+            })->count();
+
+        $deliveredOrders = Order::where('status', 'delivered')
+            ->whereHas('items.product', function ($query) use ($sellerId) {
+                $query->where('seller_id', $sellerId);
+            })->count();
+
+        $cancelledOrders = Order::where('status', 'cancelled')
+            ->whereHas('items.product', function ($query) use ($sellerId) {
+                $query->where('seller_id', $sellerId);
+            })->count();
+
         return view('seller.dashboard', compact(
             'totalProducts',
             'activeProducts',
             'inactiveProducts',
-            'recentProducts'
+            'recentProducts',
+            'totalRevenue',
+            'totalOrders',
+            'totalProductsSold',
+            'pendingOrders',
+            'processingOrders',
+            'shippedOrders',
+            'deliveredOrders',
+            'cancelledOrders'
         ));
     }
 }
