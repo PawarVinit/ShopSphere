@@ -190,6 +190,27 @@ class DashboardController extends Controller
             })
             ->sum(DB::raw('price * quantity'));
 
+        // Monthly Revenue Target
+        $monthlyRevenueTarget = 10000;
+
+        // Revenue Target Progress
+        $revenueTargetProgress = $monthlyRevenueTarget > 0
+            ? ($revenueThisMonth / $monthlyRevenueTarget) * 100
+            : 0;
+
+        // Limit progress to 100%
+        $revenueTargetProgress = min($revenueTargetProgress, 100);
+
+        // Revenue Performance Status
+        if ($revenueTargetProgress >= 75) {
+            $revenuePerformanceStatus = 'High';
+        } elseif ($revenueTargetProgress >= 40) {
+            $revenuePerformanceStatus = 'Moderate';
+        } else {
+            $revenuePerformanceStatus = 'Low';
+        }
+
+
         // Revenue Difference
         $revenueDifference = $revenueThisMonth - $revenuePreviousMonth;
 
@@ -427,6 +448,10 @@ class DashboardController extends Controller
             'revenueDifference',
             'revenuePercentageChange',
             'revenueGrowthStatus',
+
+            'monthlyRevenueTarget',
+            'revenueTargetProgress',
+            'revenuePerformanceStatus',
 
 
         ));

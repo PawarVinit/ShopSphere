@@ -125,7 +125,29 @@
 
         <hr>
 
+        {{-- Revenue Performance Indicators --}}
+<hr>
+<h3>Revenue Performance Indicators</h3>
 
+<div class="card">
+    <h4>Monthly Revenue Target</h4>
+    <p>₹{{ number_format($monthlyRevenueTarget, 2) }}</p>
+</div>
+
+<div class="card">
+    <h4>Current Month Revenue</h4>
+    <p>₹{{ number_format($revenueThisMonth, 2) }}</p>
+</div>
+
+<div class="card">
+    <h4>Target Progress</h4>
+    <p>{{ number_format($revenueTargetProgress, 2) }}%</p>
+</div>
+
+<div class="card">
+    <h4>Revenue Performance Status</h4>
+    <p>{{ $revenuePerformanceStatus }}</p>
+</div>
         {{-- Sales Report Summary --}}
         <hr>
 
