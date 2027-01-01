@@ -205,6 +205,22 @@ class DashboardController extends Controller
             $monthlyRevenueTarget - $revenueThisMonth,
             0
         );
+
+        // Revenue Target Deadline Tracker
+
+        $today = now();
+
+        $daysInCurrentMonth = $today->daysInMonth;
+
+        $daysRemainingInMonth = $today->copy()->endOfMonth()->day
+            - $today->day;
+
+        $daysRemainingInMonth += 1;
+
+        $requiredDailyRevenue = $daysRemainingInMonth > 0
+            ? $remainingRevenueTarget / $daysRemainingInMonth
+            : $remainingRevenueTarget;
+
         // Limit progress to 100%
         $revenueTargetProgress = min($revenueTargetProgress, 100);
 
@@ -466,8 +482,6 @@ class DashboardController extends Controller
             'revenueLast7Days',
             'revenueLast30Days',
 
-
-
             'totalCustomers',
             'newCustomersToday',
             'newCustomersThisMonth',
@@ -494,7 +508,10 @@ class DashboardController extends Controller
             'remainingRevenueTarget',
             'revenueTargetNotification',
             'revenueMilestoneNotification',
-            
+
+            'daysInCurrentMonth',
+            'daysRemainingInMonth',
+            'requiredDailyRevenue',
         ));
 
     }

@@ -212,6 +212,40 @@
             @endif
         </div>
 
+        {{-- Revenue Target Deadline Tracker --}}
+        <div class="card">
+            <h4>Revenue Target Deadline Tracker</h4>
+
+            <p>
+                <strong>Days Remaining in This Month:</strong>
+                {{ $daysRemainingInMonth }}
+            </p>
+
+            <p>
+                <strong>Revenue Still Required:</strong>
+                ₹{{ number_format($remainingRevenueTarget, 2) }}
+            </p>
+
+            <p>
+                <strong>Required Daily Revenue:</strong>
+                ₹{{ number_format($requiredDailyRevenue, 2) }}
+            </p>
+
+            @if($remainingRevenueTarget <= 0)
+                <p style="color: green;">
+                    <strong>Congratulations! Your monthly revenue target is achieved.</strong>
+                </p>
+            @else
+                <p style="color: orange;">
+                    <strong>
+                        You need to earn approximately
+                        ₹{{ number_format($requiredDailyRevenue, 2) }}
+                        per day to reach your monthly target.
+                    </strong>
+                </p>
+            @endif
+        </div>
+
         <hr>
 
         {{-- Monthly Revenue Target Achievement History --}}
