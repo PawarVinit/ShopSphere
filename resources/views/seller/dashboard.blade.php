@@ -125,6 +125,38 @@
 
         <hr>
 
+        {{-- Product Performance Insights --}}
+        <h3>Product Performance Insights</h3>
+
+        <h4>Top 5 Best-Selling Products</h4>
+
+        @forelse($bestSellingProducts as $item)
+            <div class="card">
+                <h4>{{ $item->product->name ?? 'Product unavailable' }}</h4>
+                <p>Total Quantity Sold: {{ $item->total_sold }}</p>
+            </div>
+        @empty
+            <p>No product sales found yet.</p>
+        @endforelse
+
+        <hr>
+
+        <h4>Top 5 Revenue-Generating Products</h4>
+
+        @forelse($topRevenueProducts as $item)
+            <div class="card">
+                <h4>{{ $item->product->name ?? 'Product unavailable' }}</h4>
+                <p>
+                    Total Revenue:
+                    ₹{{ number_format($item->total_revenue, 2) }}
+                </p>
+            </div>
+        @empty
+            <p>No product revenue found yet.</p>
+        @endforelse
+
+        <hr>
+
         {{-- Order Activity Summary --}}
         <h3>Order Activity Summary</h3>
 

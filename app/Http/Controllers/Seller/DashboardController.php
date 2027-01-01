@@ -66,6 +66,24 @@ class DashboardController extends Controller
         // Total Products Sold
         $totalProductsSold = (clone $sellerItems)->sum('quantity');
 
+        // Best Selling Products
+        $bestSellingProducts = (clone $sellerItems)
+            ->selectRaw('product_id, SUM(quantity) as total_sold')
+            ->groupBy('product_id')
+            ->orderByDesc('total_sold')
+            ->with('product')
+            ->take(5)
+            ->get();
+
+        // Top Revenue Products
+        $topRevenueProducts = (clone $sellerItems)
+            ->selectRaw('product_id, SUM(price * quantity) as total_revenue')
+            ->groupBy('product_id')
+            ->orderByDesc('total_revenue')
+            ->with('product')
+            ->take(5)
+            ->get();
+
         // Total Revenue from Paid Orders
         $totalRevenue = (clone $sellerItems)
             ->whereHas('order', function ($query) {
@@ -221,6 +239,8 @@ class DashboardController extends Controller
             'totalCustomers',
             'newCustomersToday',
             'newCustomersThisMonth',
+            'bestSellingProducts',
+            'topRevenueProducts',
         ));
     }
 }
