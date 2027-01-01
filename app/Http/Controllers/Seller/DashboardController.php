@@ -224,6 +224,19 @@ class DashboardController extends Controller
             $revenueTargetNotification = 'Keep going! You have not achieved your monthly revenue target yet.';
         }
 
+        // Revenue Target Milestone Alerts
+        if ($revenueTargetProgress >= 100) {
+            $revenueMilestoneNotification = 'Excellent! You have reached 100% of your monthly revenue target.';
+        } elseif ($revenueTargetProgress >= 75) {
+            $revenueMilestoneNotification = 'Great progress! You have reached 75% of your monthly revenue target.';
+        } elseif ($revenueTargetProgress >= 50) {
+            $revenueMilestoneNotification = 'Good work! You have reached 50% of your monthly revenue target.';
+        } elseif ($revenueTargetProgress >= 25) {
+            $revenueMilestoneNotification = 'Keep going! You have reached 25% of your monthly revenue target.';
+        } else {
+            $revenueMilestoneNotification = 'Your first milestone is 25%. Keep working towards your target!';
+        }
+
         // Revenue Difference
         $revenueDifference = $revenueThisMonth - $revenuePreviousMonth;
 
@@ -480,6 +493,8 @@ class DashboardController extends Controller
             'revenuePerformanceStatus',
             'remainingRevenueTarget',
             'revenueTargetNotification',
+            'revenueMilestoneNotification',
+            
         ));
 
     }

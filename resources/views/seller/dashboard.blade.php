@@ -185,6 +185,33 @@
             @endif
         </div>
 
+        {{-- Revenue Target Milestone Notification --}}
+        <div class="card">
+            <h4>Revenue Target Milestone</h4>
+
+            @if($revenueTargetProgress >= 100)
+                <p style="color: green;">
+                    <strong>{{ $revenueMilestoneNotification }}</strong>
+                </p>
+            @elseif($revenueTargetProgress >= 75)
+                <p style="color: green;">
+                    <strong>{{ $revenueMilestoneNotification }}</strong>
+                </p>
+            @elseif($revenueTargetProgress >= 50)
+                <p style="color: blue;">
+                    <strong>{{ $revenueMilestoneNotification }}</strong>
+                </p>
+            @elseif($revenueTargetProgress >= 25)
+                <p style="color: orange;">
+                    <strong>{{ $revenueMilestoneNotification }}</strong>
+                </p>
+            @else
+                <p style="color: red;">
+                    <strong>{{ $revenueMilestoneNotification }}</strong>
+                </p>
+            @endif
+        </div>
+
         <hr>
 
         {{-- Monthly Revenue Target Achievement History --}}
@@ -479,6 +506,7 @@
             </a>
         </div>
 
+        {{-- Sales Report Filters --}}
         <div class="card">
             <h4>Sales Report Filters</h4>
 
