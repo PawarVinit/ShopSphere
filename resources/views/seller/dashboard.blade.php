@@ -146,6 +146,29 @@
             <p>₹{{ number_format($averageOrderValue, 2) }}</p>
         </div>
 
+        {{-- Date-wise Sales Summary --}}
+        <hr>
+        <h3>Date-wise Sales Summary</h3>
+
+        <div class="card">
+            <h4>Today's Sales</h4>
+            <p>₹{{ number_format($revenueToday, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Yesterday's Sales</h4>
+            <p>₹{{ number_format($revenueYesterday, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Last 7 Days' Sales</h4>
+            <p>₹{{ number_format($revenueLast7Days, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Last 30 Days' Sales</h4>
+            <p>₹{{ number_format($revenueLast30Days, 2) }}</p>
+        </div>
 
         {{-- Seller Analytics Charts --}}
         <h3>Seller Analytics & Charts</h3>

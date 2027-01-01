@@ -130,6 +130,37 @@ class DashboardController extends Controller
             })
             ->sum(DB::raw('price * quantity'));
 
+
+        // Revenue Yesterday
+        $revenueYesterday = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereDate('created_at', now()->subDay()->toDateString());
+            })
+            ->sum(DB::raw('price * quantity'));
+
+        // Revenue Last 7 Days (including today)
+        $revenueLast7Days = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereBetween('created_at', [
+                        now()->subDays(6)->startOfDay(),
+                        now()
+                    ]);
+            })
+            ->sum(DB::raw('price * quantity'));
+
+        // Revenue Last 30 Days (including today)
+        $revenueLast30Days = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereBetween('created_at', [
+                        now()->subDays(29)->startOfDay(),
+                        now()
+                    ]);
+            })
+            ->sum(DB::raw('price * quantity'));
+
         // Revenue This Week
         $revenueThisWeek = (clone $sellerItems)
             ->whereHas('order', function ($query) {
@@ -347,6 +378,11 @@ class DashboardController extends Controller
             'revenueToday',
             'revenueThisWeek',
             'revenueThisMonth',
+            'revenueYesterday',
+            'revenueLast7Days',
+            'revenueLast30Days',
+
+
 
             'totalCustomers',
             'newCustomersToday',
@@ -361,6 +397,8 @@ class DashboardController extends Controller
 
             'bestSellingProductLabels',
             'bestSellingProductData'
+
+
         ));
 
     }
