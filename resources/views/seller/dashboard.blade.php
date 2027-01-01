@@ -1,252 +1,266 @@
-
+```php
 @extends('layouts.app')
 
 @section('title', 'Seller Dashboard - ShopSphere')
 
-@section('content')
+    @section('content')
 
-    <h2>Seller Dashboard</h2>
+        <h2>Seller Dashboard</h2>
 
-    <hr>
+        <hr>
 
-    {{-- Product Statistics --}}
-    <h3>My Product Statistics</h3>
-
-    <div class="card">
-        <h4>Total Products</h4>
-        <p>{{ $totalProducts }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Active Products</h4>
-        <p>{{ $activeProducts }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Inactive Products</h4>
-        <p>{{ $inactiveProducts }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Pending Approval Products</h4>
-        <p>{{ $pendingApprovalProducts }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Approved Products</h4>
-        <p>{{ $approvedProducts }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Rejected Products</h4>
-        <p>{{ $rejectedProducts }}</p>
-    </div>
-
-    <hr>
-
-    {{-- Recent Products --}}
-    <h3>My Recent Products</h3>
-
-    @forelse($recentProducts as $product)
+        {{-- Product Statistics --}}
+        <h3>My Product Statistics</h3>
 
         <div class="card">
-            <h4>{{ $product->name }}</h4>
-            <p>Price: ₹{{ number_format($product->price, 2) }}</p>
-            <p>Status: {{ ucfirst($product->status) }}</p>
-            <p>Stock: {{ $product->stock }}</p>
+            <h4>Total Products</h4>
+            <p>{{ $totalProducts }}</p>
         </div>
 
-    @empty
-        <p>You have not added any products yet.</p>
-    @endforelse
-
-    <hr>
-
-    {{-- Product Stock Alerts --}}
-    <h3>Product Stock Alerts</h3>
-
-    <h4>Low Stock Products (1–5 items)</h4>
-
-    @forelse($lowStockProducts as $product)
         <div class="card">
-            <p>
-                {{ $product->name }} -
-                Only {{ $product->stock }} left!
-            </p>
+            <h4>Active Products</h4>
+            <p>{{ $activeProducts }}</p>
         </div>
-    @empty
-        <p>No low-stock products.</p>
-    @endforelse
 
-    <h4>Out of Stock Products</h4>
-
-    @forelse($outOfStockProducts as $product)
         <div class="card">
-            <p>{{ $product->name }} - Out of Stock</p>
+            <h4>Inactive Products</h4>
+            <p>{{ $inactiveProducts }}</p>
         </div>
-    @empty
-        <p>No out-of-stock products.</p>
-    @endforelse
-
-    <hr>
-
-    {{-- Sales Statistics --}}
-    <h3>My Sales Statistics</h3>
-
-    <div class="card">
-        <h4>Total Revenue</h4>
-        <p>₹{{ number_format($totalRevenue, 2) }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Total Orders</h4>
-        <p>{{ $totalOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Total Products Sold</h4>
-        <p>{{ $totalProductsSold }}</p>
-    </div>
-
-    <hr>
-
-    {{-- Revenue Insights --}}
-    <h3>Revenue Insights</h3>
-
-    <div class="card">
-        <h4>Revenue Today</h4>
-        <p>₹{{ number_format($revenueToday, 2) }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Revenue This Week</h4>
-        <p>₹{{ number_format($revenueThisWeek, 2) }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Revenue This Month</h4>
-        <p>₹{{ number_format($revenueThisMonth, 2) }}</p>
-    </div>
-
-    <hr>
-
-    {{-- Order Activity Summary --}}
-    <h3>Order Activity Summary</h3>
-
-    <div class="card">
-        <h4>Orders Today</h4>
-        <p>{{ $todayOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Orders This Week</h4>
-        <p>{{ $thisWeekOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Orders This Month</h4>
-        <p>{{ $thisMonthOrders }}</p>
-    </div>
-
-    <hr>
-
-    {{-- Order Status Statistics --}}
-    <h3>My Order Status Statistics</h3>
-
-    <div class="card">
-        <h4>Pending Orders</h4>
-        <p>{{ $pendingOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Processing Orders</h4>
-        <p>{{ $processingOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Shipped Orders</h4>
-        <p>{{ $shippedOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Delivered Orders</h4>
-        <p>{{ $deliveredOrders }}</p>
-    </div>
-
-    <div class="card">
-        <h4>Cancelled Orders</h4>
-        <p>{{ $cancelledOrders }}</p>
-    </div>
-
-    <hr>
-
-    {{-- Recent Orders --}}
-    <h3>Recent Orders</h3>
-
-    @forelse($recentOrders as $order)
 
         <div class="card">
+            <h4>Pending Approval Products</h4>
+            <p>{{ $pendingApprovalProducts }}</p>
+        </div>
 
-            <h4>Order #{{ $order->id }}</h4>
+        <div class="card">
+            <h4>Approved Products</h4>
+            <p>{{ $approvedProducts }}</p>
+        </div>
 
-            <p>
-                <strong>Customer:</strong>
-                {{ $order->user->name ?? 'N/A' }}
-            </p>
+        <div class="card">
+            <h4>Rejected Products</h4>
+            <p>{{ $rejectedProducts }}</p>
+        </div>
 
-            <p>
-                <strong>Status:</strong>
-                {{ ucfirst($order->status) }}
-            </p>
+        <hr>
 
-            <p>
-                <strong>Order Date:</strong>
-                {{ $order->created_at->format('d M Y, h:i A') }}
-            </p>
+        {{-- Recent Products --}}
+        <h3>My Recent Products</h3>
 
-            <a href="{{ route('seller.orders.index') }}">
-                View Orders
+        @forelse($recentProducts as $product)
+            <div class="card">
+                <h4>{{ $product->name }}</h4>
+                <p>Price: ₹{{ number_format($product->price, 2) }}</p>
+                <p>Status: {{ ucfirst($product->status) }}</p>
+                <p>Stock: {{ $product->stock }}</p>
+            </div>
+        @empty
+            <p>You have not added any products yet.</p>
+        @endforelse
+
+        <hr>
+
+        {{-- Product Stock Alerts --}}
+        <h3>Product Stock Alerts</h3>
+
+        <h4>Low Stock Products (1–5 items)</h4>
+
+        @forelse($lowStockProducts as $product)
+            <div class="card">
+                <p>{{ $product->name }} - Only {{ $product->stock }} left!</p>
+            </div>
+        @empty
+            <p>No low-stock products.</p>
+        @endforelse
+
+        <h4>Out of Stock Products</h4>
+
+        @forelse($outOfStockProducts as $product)
+            <div class="card">
+                <p>{{ $product->name }} - Out of Stock</p>
+            </div>
+        @empty
+            <p>No out-of-stock products.</p>
+        @endforelse
+
+        <hr>
+
+        {{-- Sales Statistics --}}
+        <h3>My Sales Statistics</h3>
+
+        <div class="card">
+            <h4>Total Revenue</h4>
+            <p>₹{{ number_format($totalRevenue, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Total Orders</h4>
+            <p>{{ $totalOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Total Products Sold</h4>
+            <p>{{ $totalProductsSold }}</p>
+        </div>
+
+        <hr>
+
+        {{-- Revenue Insights --}}
+        <h3>Revenue Insights</h3>
+
+        <div class="card">
+            <h4>Revenue Today</h4>
+            <p>₹{{ number_format($revenueToday, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Revenue This Week</h4>
+            <p>₹{{ number_format($revenueThisWeek, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Revenue This Month</h4>
+            <p>₹{{ number_format($revenueThisMonth, 2) }}</p>
+        </div>
+
+        <hr>
+
+        {{-- Order Activity Summary --}}
+        <h3>Order Activity Summary</h3>
+
+        <div class="card">
+            <h4>Orders Today</h4>
+            <p>{{ $todayOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Orders This Week</h4>
+            <p>{{ $thisWeekOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Orders This Month</h4>
+            <p>{{ $thisMonthOrders }}</p>
+        </div>
+
+        <hr>
+
+        {{-- Customer Insights --}}
+        <h3>Customer Insights</h3>
+
+        <div class="card">
+            <h4>Total Unique Customers</h4>
+            <p>{{ $totalCustomers }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Customers Today</h4>
+            <p>{{ $newCustomersToday }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Customers This Month</h4>
+            <p>{{ $newCustomersThisMonth }}</p>
+        </div>
+
+        <hr>
+
+        {{-- Order Status Statistics --}}
+        <h3>My Order Status Statistics</h3>
+
+        <div class="card">
+            <h4>Pending Orders</h4>
+            <p>{{ $pendingOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Processing Orders</h4>
+            <p>{{ $processingOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Shipped Orders</h4>
+            <p>{{ $shippedOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Delivered Orders</h4>
+            <p>{{ $deliveredOrders }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Cancelled Orders</h4>
+            <p>{{ $cancelledOrders }}</p>
+        </div>
+
+        <hr>
+
+        {{-- Recent Orders --}}
+        <h3>Recent Orders</h3>
+
+        @forelse($recentOrders as $order)
+            <div class="card">
+
+                <h4>Order #{{ $order->id }}</h4>
+
+                <p>
+                    <strong>Customer:</strong>
+                    {{ $order->user->name ?? 'N/A' }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ ucfirst($order->status) }}
+                </p>
+
+                <p>
+                    <strong>Order Date:</strong>
+                    {{ $order->created_at->format('d M Y, h:i A') }}
+                </p>
+
+                <a href="{{ route('seller.orders.index') }}">
+                    View Orders
+                </a>
+
+            </div>
+        @empty
+            <p>No recent orders found.</p>
+        @endforelse
+
+        <hr>
+
+        {{-- Quick Actions --}}
+        <h3>Quick Actions</h3>
+
+        <div class="card">
+            <a href="{{ route('seller.products.create') }}">
+                Add New Product
             </a>
-
         </div>
 
-    @empty
-        <p>No recent orders found.</p>
-    @endforelse
+        <div class="card">
+            <a href="{{ route('seller.products.index') }}">
+                Manage My Products
+            </a>
+        </div>
 
-    <hr>
+        <div class="card">
+            <a href="{{ route('seller.orders.index') }}">
+                Manage My Orders
+            </a>
+        </div>
 
-    {{-- Quick Actions --}}
-    <h3>Quick Actions</h3>
+        <div class="card">
+            <a href="{{ route('seller.profile.edit') }}">
+                Edit Store Profile
+            </a>
+        </div>
 
-    <div class="card">
-        <a href="{{ route('seller.products.create') }}">
-            Add New Product
-        </a>
-    </div>
+        <div class="card">
+            <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
+                View Public Store
+            </a>
+        </div>
 
-    <div class="card">
-        <a href="{{ route('seller.products.index') }}">
-            Manage My Products
-        </a>
-    </div>
-
-    <div class="card">
-        <a href="{{ route('seller.orders.index') }}">
-            Manage My Orders
-        </a>
-    </div>
-
-    <div class="card">
-        <a href="{{ route('seller.profile.edit') }}">
-            Edit Store Profile
-        </a>
-    </div>
-
-    <div class="card">
-        <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
-            View Public Store
-        </a>
-    </div>
-
-@endsection
+    @endsection
+    ```

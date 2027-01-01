@@ -117,6 +117,29 @@ class DashboardController extends Controller
             ->whereDate('created_at', today())
             ->count();
 
+        // Base query for seller customers
+        $sellerCustomers = Order::whereHas('items.product', function ($query) use ($sellerId) {
+            $query->where('seller_id', $sellerId);
+        });
+
+        // Total Unique Customers
+        $totalCustomers = (clone $sellerCustomers)
+            ->distinct('user_id')
+            ->count('user_id');
+
+        // New Customers Today
+        $newCustomersToday = (clone $sellerCustomers)
+            ->whereDate('created_at', today())
+            ->distinct('user_id')
+            ->count('user_id');
+
+        // New Customers This Month
+        $newCustomersThisMonth = (clone $sellerCustomers)
+            ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->distinct('user_id')
+            ->count('user_id');
+
         // Orders Received This Week
         $thisWeekOrders = (clone $sellerOrders)
             ->whereBetween('created_at', [
@@ -134,13 +157,13 @@ class DashboardController extends Controller
 
         // Recent Orders
         $recentOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
-        $query->where('seller_id', $sellerId);
-            })
-        
-        ->with(['items.product', 'user'])
-        ->latest()
-        ->take(5)
-        ->get();
+            $query->where('seller_id', $sellerId);
+        })
+
+            ->with(['items.product', 'user'])
+            ->latest()
+            ->take(5)
+            ->get();
 
 
 
@@ -195,6 +218,9 @@ class DashboardController extends Controller
             'revenueToday',
             'revenueThisWeek',
             'revenueThisMonth',
+            'totalCustomers',
+            'newCustomersToday',
+            'newCustomersThisMonth',
         ));
     }
 }
