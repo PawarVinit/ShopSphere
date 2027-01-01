@@ -217,6 +217,12 @@ class DashboardController extends Controller
             $revenuePerformanceStatus = 'Low';
         }
 
+        // Revenue Target Achievement Notification
+        if ($revenueThisMonth >= $monthlyRevenueTarget) {
+            $revenueTargetNotification = 'Congratulations! You have achieved your monthly revenue target.';
+        } else {
+            $revenueTargetNotification = 'Keep going! You have not achieved your monthly revenue target yet.';
+        }
 
         // Revenue Difference
         $revenueDifference = $revenueThisMonth - $revenuePreviousMonth;
@@ -460,7 +466,7 @@ class DashboardController extends Controller
             'monthlyRevenueChart',
             'monthlyRevenueAchievementStatus',
             'monthlyOrdersChart',
-            
+
             'bestSellingProductLabels',
             'bestSellingProductData',
 
@@ -473,7 +479,7 @@ class DashboardController extends Controller
             'revenueTargetProgress',
             'revenuePerformanceStatus',
             'remainingRevenueTarget',
-
+            'revenueTargetNotification',
         ));
 
     }

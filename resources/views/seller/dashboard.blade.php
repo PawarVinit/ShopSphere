@@ -164,6 +164,27 @@
             <p>{{ $revenuePerformanceStatus }}</p>
         </div>
 
+        {{-- Revenue Target Notification --}}
+        <div class="card">
+            <h4>Revenue Target Notification</h4>
+
+            @if($revenueThisMonth >= $monthlyRevenueTarget)
+                <p style="color: green;">
+                    <strong>
+                        <i class="bi bi-check-circle-fill"></i>
+                        {{ $revenueTargetNotification }}
+                    </strong>
+                </p>
+            @else
+                <p style="color: orange;">
+                    <strong>
+                        <i class="bi bi-info-circle-fill"></i>
+                        {{ $revenueTargetNotification }}
+                    </strong>
+                </p>
+            @endif
+        </div>
+
         <hr>
 
         {{-- Monthly Revenue Target Achievement History --}}
@@ -183,11 +204,7 @@
                     @foreach($monthlyLabels as $index => $month)
                         <tr>
                             <td>{{ $month }}</td>
-
-                            <td>
-                                ₹{{ number_format($monthlyRevenueChart[$index], 2) }}
-                            </td>
-
+                            <td>₹{{ number_format($monthlyRevenueChart[$index], 2) }}</td>
                             <td>
                                 @if($monthlyRevenueAchievementStatus[$index] === 'Achieved')
                                     <span style="color: green;">Achieved</span>
@@ -299,7 +316,6 @@
 
         <div class="card">
             <h4>Monthly Revenue (Last 6 Months)</h4>
-
             <canvas id="monthlyRevenueChart" data-labels="{{ json_encode($monthlyLabels) }}"
                 data-values="{{ json_encode($monthlyRevenueChart) }}">
             </canvas>
@@ -307,7 +323,6 @@
 
         <div class="card">
             <h4>Monthly Orders (Last 6 Months)</h4>
-
             <canvas id="monthlyOrdersChart" data-labels="{{ json_encode($monthlyLabels) }}"
                 data-values="{{ json_encode($monthlyOrdersChart) }}">
             </canvas>
@@ -315,7 +330,6 @@
 
         <div class="card">
             <h4>Top 5 Best-Selling Products</h4>
-
             <canvas id="bestSellingProductsChart" data-labels="{{ json_encode($bestSellingProductLabels) }}"
                 data-values="{{ json_encode($bestSellingProductData) }}">
             </canvas>
@@ -344,10 +358,7 @@
         @forelse($topRevenueProducts as $item)
             <div class="card">
                 <h4>{{ $item->product->name ?? 'Product unavailable' }}</h4>
-                <p>
-                    Total Revenue:
-                    ₹{{ number_format($item->total_revenue, 2) }}
-                </p>
+                <p>Total Revenue: ₹{{ number_format($item->total_revenue, 2) }}</p>
             </div>
         @empty
             <p>No product revenue found yet.</p>
@@ -431,25 +442,11 @@
         @forelse($recentOrders as $order)
             <div class="card">
                 <h4>Order #{{ $order->id }}</h4>
+                <p><strong>Customer:</strong> {{ $order->user->name ?? 'N/A' }}</p>
+                <p><strong>Status:</strong> {{ ucfirst($order->status) }}</p>
+                <p><strong>Order Date:</strong> {{ $order->created_at->format('d M Y, h:i A') }}</p>
 
-                <p>
-                    <strong>Customer:</strong>
-                    {{ $order->user->name ?? 'N/A' }}
-                </p>
-
-                <p>
-                    <strong>Status:</strong>
-                    {{ ucfirst($order->status) }}
-                </p>
-
-                <p>
-                    <strong>Order Date:</strong>
-                    {{ $order->created_at->format('d M Y, h:i A') }}
-                </p>
-
-                <a href="{{ route('seller.orders.index') }}">
-                    View Orders
-                </a>
+                <a href="{{ route('seller.orders.index') }}">View Orders</a>
             </div>
         @empty
             <p>No recent orders found.</p>
@@ -461,27 +458,19 @@
         <h3>Quick Actions</h3>
 
         <div class="card">
-            <a href="{{ route('seller.products.create') }}">
-                Add New Product
-            </a>
+            <a href="{{ route('seller.products.create') }}">Add New Product</a>
         </div>
 
         <div class="card">
-            <a href="{{ route('seller.products.index') }}">
-                Manage My Products
-            </a>
+            <a href="{{ route('seller.products.index') }}">Manage My Products</a>
         </div>
 
         <div class="card">
-            <a href="{{ route('seller.orders.index') }}">
-                Manage My Orders
-            </a>
+            <a href="{{ route('seller.orders.index') }}">Manage My Orders</a>
         </div>
 
         <div class="card">
-            <a href="{{ route('seller.profile.edit') }}">
-                Edit Store Profile
-            </a>
+            <a href="{{ route('seller.profile.edit') }}">Edit Store Profile</a>
         </div>
 
         <div class="card">
