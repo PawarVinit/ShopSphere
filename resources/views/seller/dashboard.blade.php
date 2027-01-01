@@ -134,7 +134,43 @@
 
     @endforelse
 
-    <a href="{{ route('seller.products.index') }}">Manage My Products</a>
+    
+<hr>
+
+<h3>Quick Actions</h3>
+
+<div>
+    <a href="{{ route('seller.products.create') }}">
+        Add New Product
+    </a>
+</div>
+
+<div>
+    <a href="{{ route('seller.products.index') }}">
+        Manage My Products
+    </a>
+</div>
+
+<div>
+    <a href="{{ route('seller.orders.index') }}">
+        Manage My Orders
+    </a>
+</div>
+
+<div>
+    <a href="{{ route('seller.profile.edit') }}">
+        Edit Store Profile
+    </a>
+</div>
+
+<div>
+    <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
+        View Public Store
+    </a>
+</div>
+
+<hr>
+
 
 <hr>
 
