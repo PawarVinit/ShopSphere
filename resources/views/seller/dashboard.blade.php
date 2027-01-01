@@ -30,6 +30,16 @@
         <p>{{ $pendingApprovalProducts }}</p>
     </div>
 
+    <div>
+        <h4>Approved Products</h4>
+        <p>{{ $approvedProducts }}</p>
+    </div>
+
+    <div>
+        <h4>Rejected Products</h4>
+        <p>{{ $rejectedProducts }}</p>
+    </div>
+
     <hr>
 
     <h3>My Recent Products</h3>

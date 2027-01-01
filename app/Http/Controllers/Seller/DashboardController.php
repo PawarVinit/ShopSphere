@@ -30,7 +30,18 @@ class DashboardController extends Controller
         $pendingApprovalProducts = Product::where('seller_id', $sellerId)
             ->where('approval_status', 'pending')
             ->count();
-        // Recent Products
+
+            // Approved Products
+        $approvedProducts = Product::where('seller_id', $sellerId)
+            ->where('approval_status', 'approved')
+            ->count();
+
+            // Rejected Products
+        $rejectedProducts = Product::where('seller_id', $sellerId)
+            ->where('approval_status', 'rejected')
+            ->count();
+        
+            // Recent Products
         $recentProducts = Product::where('seller_id', $sellerId)
             ->latest()
             ->take(5)
@@ -110,6 +121,8 @@ class DashboardController extends Controller
             'lowStockProducts',
             'outOfStockProducts',
             'pendingApprovalProducts',
+            'approvedProducts',
+            'rejectedProducts',
         ));
     }
 }
