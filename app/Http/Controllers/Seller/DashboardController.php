@@ -79,6 +79,15 @@ class DashboardController extends Controller
             $query->where('seller_id', $sellerId);
         })->count();
 
+        // Recent Orders
+        $recentOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
+            $query->where('seller_id', $sellerId);
+        })
+            ->with('items.product')
+            ->latest()
+            ->take(5)
+            ->get();
+
         // Orders Grouped by Status
         $pendingOrders = Order::where('status', 'pending')
             ->whereHas('items.product', function ($query) use ($sellerId) {
@@ -123,6 +132,7 @@ class DashboardController extends Controller
             'pendingApprovalProducts',
             'approvedProducts',
             'rejectedProducts',
+            'recentOrders',
         ));
     }
 }

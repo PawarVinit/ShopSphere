@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Seller Dashboard - ShopSphere')
@@ -8,176 +9,204 @@
 
     <hr>
 
+    {{-- Product Statistics --}}
     <h3>My Product Statistics</h3>
 
-    <div>
+    <div class="card">
         <h4>Total Products</h4>
         <p>{{ $totalProducts }}</p>
     </div>
 
-    <div>
+    <div class="card">
         <h4>Active Products</h4>
         <p>{{ $activeProducts }}</p>
     </div>
 
-    <div>
+    <div class="card">
         <h4>Inactive Products</h4>
         <p>{{ $inactiveProducts }}</p>
     </div>
 
-    <div>
+    <div class="card">
         <h4>Pending Approval Products</h4>
         <p>{{ $pendingApprovalProducts }}</p>
     </div>
 
-    <div>
+    <div class="card">
         <h4>Approved Products</h4>
         <p>{{ $approvedProducts }}</p>
     </div>
 
-    <div>
+    <div class="card">
         <h4>Rejected Products</h4>
         <p>{{ $rejectedProducts }}</p>
     </div>
 
     <hr>
 
+    {{-- Recent Products --}}
     <h3>My Recent Products</h3>
-    <hr>
-<hr>
 
-<h3>Product Stock Alerts</h3>
-
-<h4>Low Stock Products (1–5 items)</h4>
-
-@forelse($lowStockProducts as $product)
-    <p>
-        {{ $product->name }} -
-        Only {{ $product->stock }} left!
-    </p>
-@empty
-    <p>No low-stock products.</p>
-@endforelse
-
-<h4>Out of Stock Products</h4>
-
-@forelse($outOfStockProducts as $product)
-    <p>
-        {{ $product->name }} - Out of Stock
-    </p>
-@empty
-    <p>No out-of-stock products.</p>
-@endforelse
-
-<hr>
-<h3>My Sales Statistics</h3>
-
-<div>
-    <h4>Total Revenue</h4>
-    <p>₹{{ number_format($totalRevenue, 2) }}</p>
-</div>
-
-<div>
-    <h4>Total Orders</h4>
-    <p>{{ $totalOrders }}</p>
-</div>
-
-<div>
-    <h4>Total Products Sold</h4>
-    <p>{{ $totalProductsSold }}</p>
-</div>
-
-<hr>
-
-<h3>My Order Status Statistics</h3>
-
-<div>
-    <h4>Pending Orders</h4>
-    <p>{{ $pendingOrders }}</p>
-</div>
-
-<div>
-    <h4>Processing Orders</h4>
-    <p>{{ $processingOrders }}</p>
-</div>
-
-<div>
-    <h4>Shipped Orders</h4>
-    <p>{{ $shippedOrders }}</p>
-</div>
-
-<div>
-    <h4>Delivered Orders</h4>
-    <p>{{ $deliveredOrders }}</p>
-</div>
-
-<div>
-    <h4>Cancelled Orders</h4>
-    <p>{{ $cancelledOrders }}</p>
-</div>
-
-<hr>
     @forelse($recentProducts as $product)
 
-        <div>
+        <div class="card">
             <h4>{{ $product->name }}</h4>
             <p>Price: ₹{{ $product->price }}</p>
             <p>Status: {{ ucfirst($product->status) }}</p>
             <p>Stock: {{ $product->stock }}</p>
         </div>
 
-        <hr>
-
     @empty
-
         <p>You have not added any products yet.</p>
-
     @endforelse
 
-    
-<hr>
+    <hr>
 
-<h3>Quick Actions</h3>
+    {{-- Product Stock Alerts --}}
+    <h3>Product Stock Alerts</h3>
 
-<div>
-    <a href="{{ route('seller.products.create') }}">
-        Add New Product
-    </a>
-</div>
+    <h4>Low Stock Products (1–5 items)</h4>
 
-<div>
-    <a href="{{ route('seller.products.index') }}">
-        Manage My Products
-    </a>
-</div>
+    @forelse($lowStockProducts as $product)
+        <div class="card">
+            <p>
+                {{ $product->name }} -
+                Only {{ $product->stock }} left!
+            </p>
+        </div>
+    @empty
+        <p>No low-stock products.</p>
+    @endforelse
 
-<div>
-    <a href="{{ route('seller.orders.index') }}">
-        Manage My Orders
-    </a>
-</div>
+    <h4>Out of Stock Products</h4>
 
-<div>
-    <a href="{{ route('seller.profile.edit') }}">
-        Edit Store Profile
-    </a>
-</div>
+    @forelse($outOfStockProducts as $product)
+        <div class="card">
+            <p>{{ $product->name }} - Out of Stock</p>
+        </div>
+    @empty
+        <p>No out-of-stock products.</p>
+    @endforelse
 
-<div>
-    <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
-        View Public Store
-    </a>
-</div>
+    <hr>
 
-<hr>
+    {{-- Sales Statistics --}}
+    <h3>My Sales Statistics</h3>
 
+    <div class="card">
+        <h4>Total Revenue</h4>
+        <p>₹{{ number_format($totalRevenue, 2) }}</p>
+    </div>
 
-<hr>
+    <div class="card">
+        <h4>Total Orders</h4>
+        <p>{{ $totalOrders }}</p>
+    </div>
 
-<h3>My Public Store</h3>
+    <div class="card">
+        <h4>Total Products Sold</h4>
+        <p>{{ $totalProductsSold }}</p>
+    </div>
 
-<a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
-    View My Public Store
-</a>    
+    <hr>
+
+    {{-- Order Status Statistics --}}
+    <h3>My Order Status Statistics</h3>
+
+    <div class="card">
+        <h4>Pending Orders</h4>
+        <p>{{ $pendingOrders }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Processing Orders</h4>
+        <p>{{ $processingOrders }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Shipped Orders</h4>
+        <p>{{ $shippedOrders }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Delivered Orders</h4>
+        <p>{{ $deliveredOrders }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Cancelled Orders</h4>
+        <p>{{ $cancelledOrders }}</p>
+    </div>
+
+    <hr>
+
+    {{-- Recent Orders --}}
+    <h3>Recent Orders</h3>
+
+    @forelse($recentOrders as $order)
+
+        <div class="card">
+
+            <h4>Order #{{ $order->id }}</h4>
+
+            <p>
+                <strong>Customer:</strong>
+                {{ $order->user->name ?? 'N/A' }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ ucfirst($order->status) }}
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                {{ $order->created_at->format('d M Y, h:i A') }}
+            </p>
+
+            <a href="{{ route('seller.orders.index') }}">
+                View Orders
+            </a>
+
+        </div>
+
+    @empty
+        <p>No recent orders found.</p>
+    @endforelse
+
+    <hr>
+
+    {{-- Quick Actions --}}
+    <h3>Quick Actions</h3>
+
+    <div class="card">
+        <a href="{{ route('seller.products.create') }}">
+            Add New Product
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="{{ route('seller.products.index') }}">
+            Manage My Products
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="{{ route('seller.orders.index') }}">
+            Manage My Orders
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="{{ route('seller.profile.edit') }}">
+            Edit Store Profile
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
+            View Public Store
+        </a>
+    </div>
 
 @endsection
