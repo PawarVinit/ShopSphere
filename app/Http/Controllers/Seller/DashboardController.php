@@ -181,6 +181,23 @@ class DashboardController extends Controller
             })
             ->sum(DB::raw('price * quantity'));
 
+        // Revenue Previous Month
+        $revenuePreviousMonth = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereMonth('created_at', now()->subMonth()->month)
+                    ->whereYear('created_at', now()->subMonth()->year);
+            })
+            ->sum(DB::raw('price * quantity'));
+
+        // Revenue Difference
+        $revenueDifference = $revenueThisMonth - $revenuePreviousMonth;
+
+        // Revenue Percentage Change
+        $revenuePercentageChange = $revenuePreviousMonth > 0
+            ? ($revenueDifference / $revenuePreviousMonth) * 100
+            : 0;
+
         // =====================================
         // ORDER STATISTICS
         // =====================================
@@ -396,7 +413,11 @@ class DashboardController extends Controller
             'monthlyOrdersChart',
 
             'bestSellingProductLabels',
-            'bestSellingProductData'
+            'bestSellingProductData',
+
+            'revenuePreviousMonth',
+            'revenueDifference',
+            'revenuePercentageChange',
 
 
         ));

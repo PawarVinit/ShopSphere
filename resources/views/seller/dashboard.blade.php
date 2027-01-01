@@ -170,6 +170,29 @@
             <p>₹{{ number_format($revenueLast30Days, 2) }}</p>
         </div>
 
+        {{-- Monthly Sales Comparison --}}
+        <hr>
+        <h3>Monthly Sales Comparison</h3>
+
+        <div class="card">
+            <h4>This Month's Sales</h4>
+            <p>₹{{ number_format($revenueThisMonth, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Previous Month's Sales</h4>
+            <p>₹{{ number_format($revenuePreviousMonth, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Revenue Difference</h4>
+            <p>₹{{ number_format($revenueDifference, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Revenue Percentage Change</h4>
+            <p>{{ number_format($revenuePercentageChange, 2) }}%</p>
+        </div>
         {{-- Seller Analytics Charts --}}
         <h3>Seller Analytics & Charts</h3>
 
