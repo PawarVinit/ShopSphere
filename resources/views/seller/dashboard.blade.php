@@ -51,7 +51,7 @@
 
         <div class="card">
             <h4>{{ $product->name }}</h4>
-            <p>Price: ₹{{ $product->price }}</p>
+            <p>Price: ₹{{ number_format($product->price, 2) }}</p>
             <p>Status: {{ ucfirst($product->status) }}</p>
             <p>Stock: {{ $product->stock }}</p>
         </div>
@@ -106,6 +106,26 @@
     <div class="card">
         <h4>Total Products Sold</h4>
         <p>{{ $totalProductsSold }}</p>
+    </div>
+
+    <hr>
+
+    {{-- Revenue Insights --}}
+    <h3>Revenue Insights</h3>
+
+    <div class="card">
+        <h4>Revenue Today</h4>
+        <p>₹{{ number_format($revenueToday, 2) }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Revenue This Week</h4>
+        <p>₹{{ number_format($revenueThisWeek, 2) }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Revenue This Month</h4>
+        <p>₹{{ number_format($revenueThisMonth, 2) }}</p>
     </div>
 
     <hr>

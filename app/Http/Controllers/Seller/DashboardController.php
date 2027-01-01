@@ -74,6 +74,34 @@ class DashboardController extends Controller
             ->selectRaw('COALESCE(SUM(price * quantity), 0) as revenue')
             ->value('revenue');
 
+        // Revenue Today
+        $revenueToday = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereDate('created_at', today());
+            })
+            ->sum(\DB::raw('price * quantity'));
+
+        // Revenue This Week
+        $revenueThisWeek = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereBetween('created_at', [
+                        now()->startOfWeek(),
+                        now()->endOfWeek()
+                    ]);
+            })
+            ->sum(\DB::raw('price * quantity'));
+
+        // Revenue This Month
+        $revenueThisMonth = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid')
+                    ->whereMonth('created_at', now()->month)
+                    ->whereYear('created_at', now()->year);
+            })
+            ->sum(\DB::raw('price * quantity'));
+
         // Total Orders Containing Seller Products
         $totalOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
             $query->where('seller_id', $sellerId);
@@ -161,6 +189,9 @@ class DashboardController extends Controller
             'todayOrders',
             'thisWeekOrders',
             'thisMonthOrders',
+            'revenueToday',
+            'revenueThisWeek',
+            'revenueThisMonth',
         ));
     }
 }
