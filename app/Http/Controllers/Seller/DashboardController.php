@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
@@ -327,21 +328,43 @@ class DashboardController extends Controller
     }
 
 
-    public function exportSalesReport()
+
+    public function exportSalesReport(Request $request)
     {
         $sellerId = auth()->user()->sellerProfile->id;
 
-        $orderItems = OrderItem::with(['product', 'order.user'])
+        $query = OrderItem::with(['product', 'order.user'])
             ->whereHas('product', function ($query) use ($sellerId) {
                 $query->where('seller_id', $sellerId);
             })
-            ->get();
+            ->whereHas('order', function ($query) use ($request) {
+
+                // Filter by date range
+                if ($request->filled('date_from')) {
+                    $query->whereDate('created_at', '>=', $request->date_from);
+                }
+
+                if ($request->filled('date_to')) {
+                    $query->whereDate('created_at', '<=', $request->date_to);
+                }
+
+                // Filter by payment status
+                if ($request->filled('payment_status')) {
+                    $query->where('payment_status', $request->payment_status);
+                }
+
+                // Filter by order status
+                if ($request->filled('order_status')) {
+                    $query->where('status', $request->order_status);
+                }
+            });
+
+        $orderItems = $query->get();
 
         return response()->streamDownload(function () use ($orderItems) {
 
             $file = fopen('php://output', 'w');
 
-            // CSV headings
             fputcsv($file, [
                 'Order ID',
                 'Customer Name',
@@ -350,12 +373,11 @@ class DashboardController extends Controller
                 'Price',
                 'Total Amount',
                 'Order Date',
-                'Payment Status'
+                'Payment Status',
+                'Order Status'
             ]);
 
-            // CSV data
             foreach ($orderItems as $item) {
-
                 fputcsv($file, [
                     $item->order->id ?? 'N/A',
                     $item->order->user->name ?? 'N/A',
@@ -364,7 +386,8 @@ class DashboardController extends Controller
                     $item->price,
                     $item->price * $item->quantity,
                     $item->order->created_at ?? 'N/A',
-                    $item->order->payment_status ?? 'N/A'
+                    $item->order->payment_status ?? 'N/A',
+                    $item->order->status ?? 'N/A'
                 ]);
             }
 
@@ -374,5 +397,6 @@ class DashboardController extends Controller
             'Content-Type' => 'text/csv',
         ]);
     }
+
 
 }

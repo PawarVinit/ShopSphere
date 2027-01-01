@@ -323,13 +323,41 @@
             </a>
         </div>
 
-        {{-- Export Sales Report --}}
-        <div class="card">
-            <h4>Export Sales Report</h4>
 
-            <a href="{{ route('seller.salesReport.export') }}">
-                Download Sales Report (CSV)
-            </a>
+        <div class="card">
+            <h4>Sales Report Filters</h4>
+
+            <form action="{{ route('seller.salesReport.export') }}" method="GET">
+
+                <label>From Date</label>
+                <input type="date" name="date_from">
+
+                <label>To Date</label>
+                <input type="date" name="date_to">
+
+                <label>Payment Status</label>
+                <select name="payment_status">
+                    <option value="">All Payment Status</option>
+                    <option value="paid">Paid</option>
+                    <option value="unpaid">Unpaid</option>
+                </select>
+
+                <label>Order Status</label>
+                <select name="order_status">
+                    <option value="">All Order Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="shipped">Shipped</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+
+                <button type="submit">
+                    Download Filtered Sales Report
+                </button>
+
+            </form>
         </div>
+
 
     @endsection
