@@ -46,6 +46,11 @@ class ProductController extends Controller
         $query->where('stock', 0);
     }
 
+    // Filter products by approval status
+    if ($request->filled('approval_status')) {
+        $query->where('approval_status', $request->approval_status);
+    }
+
 $sort = $request->get('sort', 'latest');
 
 switch ($sort) {

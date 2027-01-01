@@ -26,6 +26,7 @@
 {{-- Search and Filter Form --}}
 <form action="{{ route('seller.products.index') }}" method="GET">
 
+    {{-- Search --}}
     <input
         type="text"
         name="search"
@@ -33,6 +34,7 @@
         value="{{ request('search') }}"
     >
 
+    {{-- Category Filter --}}
     <select name="category_id">
         <option value="">All Categories</option>
 
@@ -44,6 +46,7 @@
         @endforeach
     </select>
 
+    {{-- Stock Filter --}}
     <select name="stock_status">
         <option value="">All Stock Levels</option>
 
@@ -63,20 +66,45 @@
         </option>
     </select>
 
+    {{-- Approval Status Filter --}}
+    <select name="approval_status">
+        <option value="">All Approval Status</option>
+
+        <option value="pending"
+            {{ request('approval_status') == 'pending' ? 'selected' : '' }}>
+            Pending Approval
+        </option>
+
+        <option value="approved"
+            {{ request('approval_status') == 'approved' ? 'selected' : '' }}>
+            Approved
+        </option>
+
+        <option value="rejected"
+            {{ request('approval_status') == 'rejected' ? 'selected' : '' }}>
+            Rejected
+        </option>
+    </select>
+
+    {{-- Sorting --}}
     <select name="sort">
-        <option value="latest" {{ request('sort', 'latest') == 'latest' ? 'selected' : '' }}>
+        <option value="latest"
+            {{ request('sort', 'latest') == 'latest' ? 'selected' : '' }}>
             Latest Products
         </option>
 
-        <option value="name" {{ request('sort') == 'name' ? 'selected' : '' }}>
+        <option value="name"
+            {{ request('sort') == 'name' ? 'selected' : '' }}>
             Name (A-Z)
         </option>
 
-        <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>
+        <option value="price_low"
+            {{ request('sort') == 'price_low' ? 'selected' : '' }}>
             Price (Low to High)
         </option>
 
-        <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>
+        <option value="price_high"
+            {{ request('sort') == 'price_high' ? 'selected' : '' }}>
             Price (High to Low)
         </option>
     </select>
@@ -145,6 +173,21 @@
             @endif
         </p>
 
+        {{-- Approval Status --}}
+        <p>
+            Approval:
+
+            @if($product->approval_status == 'approved')
+                <span style="color: green;">Approved</span>
+            @elseif($product->approval_status == 'pending')
+                <span style="color: orange;">Pending</span>
+            @elseif($product->approval_status == 'rejected')
+                <span style="color: red;">Rejected</span>
+            @else
+                <span>Unknown</span>
+            @endif
+        </p>
+
         {{-- Product Image --}}
         @if($product->image)
             <img
@@ -193,11 +236,11 @@
 
 @empty
 
-    <p>No products found matching your search or category.</p>
+    <p>No products found matching your filters.</p>
 
 @endforelse
 
 {{-- Pagination --}}
-{{ $products->links() }}
+{{ $products->appends(request()->query())->links() }}
 
 @endsection
