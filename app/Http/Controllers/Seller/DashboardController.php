@@ -13,7 +13,9 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $sellerId = auth()->user()->sellerProfile->id;
+        $sellerProfile = auth()->user()->sellerProfile;
+
+$sellerId = $sellerProfile->id;
 
         // =====================================
         // PRODUCT STATISTICS

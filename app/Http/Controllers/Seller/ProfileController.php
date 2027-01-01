@@ -24,6 +24,7 @@ class ProfileController extends Controller
             'store_name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'description' => 'nullable|string|max:1000',
+            'monthly_revenue_target' => 'required|numeric|min:1|max:9999999999.99',
         ]);
 
         $profile->update($validated);

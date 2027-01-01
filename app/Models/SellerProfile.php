@@ -13,6 +13,7 @@ class SellerProfile extends Model
     'phone',
     'description',
     'approval_status',
+    'monthly_revenue_target',
 ];
     
      // Seller profile belongs to a user
