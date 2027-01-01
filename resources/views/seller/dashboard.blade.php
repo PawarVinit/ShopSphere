@@ -1,4 +1,4 @@
-```php
+
 @extends('layouts.app')
 
 @section('title', 'Seller Dashboard - ShopSphere')
@@ -125,6 +125,35 @@
 
         <hr>
 
+        {{-- Seller Analytics Charts --}}
+        <h3>Seller Analytics & Charts</h3>
+
+        <div class="card">
+            <h4>Monthly Revenue (Last 6 Months)</h4>
+
+            <canvas id="monthlyRevenueChart" data-labels="{{ json_encode($monthlyLabels) }}"
+                data-values="{{ json_encode($monthlyRevenueChart) }}">
+            </canvas>
+        </div>
+
+        <div class="card">
+            <h4>Monthly Orders (Last 6 Months)</h4>
+
+            <canvas id="monthlyOrdersChart" data-labels="{{ json_encode($monthlyLabels) }}"
+                data-values="{{ json_encode($monthlyOrdersChart) }}">
+            </canvas>
+        </div>
+
+        <div class="card">
+            <h4>Top 5 Best-Selling Products</h4>
+
+            <canvas id="bestSellingProductsChart" data-labels="{{ json_encode($bestSellingProductLabels) }}"
+                data-values="{{ json_encode($bestSellingProductData) }}">
+            </canvas>
+        </div>
+
+        <hr>
+
         {{-- Product Performance Insights --}}
         <h3>Product Performance Insights</h3>
 
@@ -232,7 +261,6 @@
 
         @forelse($recentOrders as $order)
             <div class="card">
-
                 <h4>Order #{{ $order->id }}</h4>
 
                 <p>
@@ -253,7 +281,6 @@
                 <a href="{{ route('seller.orders.index') }}">
                     View Orders
                 </a>
-
             </div>
         @empty
             <p>No recent orders found.</p>
@@ -295,4 +322,3 @@
         </div>
 
     @endsection
-    ```

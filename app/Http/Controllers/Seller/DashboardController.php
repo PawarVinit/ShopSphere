@@ -1,10 +1,13 @@
+
 <?php
 
 namespace App\Http\Controllers\Seller;
+
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Order;
 use App\Models\OrderItem;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -12,9 +15,12 @@ class DashboardController extends Controller
     {
         $sellerId = auth()->user()->sellerProfile->id;
 
+        // =====================================
+        // PRODUCT STATISTICS
+        // =====================================
+
         // Total Products
-        $totalProducts = Product::where('seller_id', $sellerId)
-            ->count();
+        $totalProducts = Product::where('seller_id', $sellerId)->count();
 
         // Active Products
         $activeProducts = Product::where('seller_id', $sellerId)
@@ -26,17 +32,15 @@ class DashboardController extends Controller
             ->where('status', 'inactive')
             ->count();
 
-        // Pending Approval Products
+        // Approval Statistics
         $pendingApprovalProducts = Product::where('seller_id', $sellerId)
             ->where('approval_status', 'pending')
             ->count();
 
-        // Approved Products
         $approvedProducts = Product::where('seller_id', $sellerId)
             ->where('approval_status', 'approved')
             ->count();
 
-        // Rejected Products
         $rejectedProducts = Product::where('seller_id', $sellerId)
             ->where('approval_status', 'rejected')
             ->count();
@@ -58,13 +62,20 @@ class DashboardController extends Controller
             ->where('stock', 0)
             ->get();
 
-        // Seller's Order Items
+        // =====================================
+        // SELLER ORDER ITEMS
+        // =====================================
+
         $sellerItems = OrderItem::whereHas('product', function ($query) use ($sellerId) {
             $query->where('seller_id', $sellerId);
         });
 
         // Total Products Sold
         $totalProductsSold = (clone $sellerItems)->sum('quantity');
+
+        // =====================================
+        // PRODUCT PERFORMANCE
+        // =====================================
 
         // Best Selling Products
         $bestSellingProducts = (clone $sellerItems)
@@ -84,13 +95,16 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
+        // =====================================
+        // REVENUE STATISTICS
+        // =====================================
+
         // Total Revenue from Paid Orders
         $totalRevenue = (clone $sellerItems)
             ->whereHas('order', function ($query) {
                 $query->where('payment_status', 'paid');
             })
-            ->selectRaw('COALESCE(SUM(price * quantity), 0) as revenue')
-            ->value('revenue');
+            ->sum(DB::raw('price * quantity'));
 
         // Revenue Today
         $revenueToday = (clone $sellerItems)
@@ -98,7 +112,7 @@ class DashboardController extends Controller
                 $query->where('payment_status', 'paid')
                     ->whereDate('created_at', today());
             })
-            ->sum(\DB::raw('price * quantity'));
+            ->sum(DB::raw('price * quantity'));
 
         // Revenue This Week
         $revenueThisWeek = (clone $sellerItems)
@@ -109,7 +123,7 @@ class DashboardController extends Controller
                         now()->endOfWeek()
                     ]);
             })
-            ->sum(\DB::raw('price * quantity'));
+            ->sum(DB::raw('price * quantity'));
 
         // Revenue This Month
         $revenueThisMonth = (clone $sellerItems)
@@ -118,47 +132,26 @@ class DashboardController extends Controller
                     ->whereMonth('created_at', now()->month)
                     ->whereYear('created_at', now()->year);
             })
-            ->sum(\DB::raw('price * quantity'));
+            ->sum(DB::raw('price * quantity'));
 
-        // Total Orders Containing Seller Products
-        $totalOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
-            $query->where('seller_id', $sellerId);
-        })->count();
+        // =====================================
+        // ORDER STATISTICS
+        // =====================================
 
-        // Base query for seller orders
+        // Base Query for Seller Orders
         $sellerOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
             $query->where('seller_id', $sellerId);
         });
 
-        // Orders Received Today
+        // Total Orders
+        $totalOrders = (clone $sellerOrders)->count();
+
+        // Orders Today
         $todayOrders = (clone $sellerOrders)
             ->whereDate('created_at', today())
             ->count();
 
-        // Base query for seller customers
-        $sellerCustomers = Order::whereHas('items.product', function ($query) use ($sellerId) {
-            $query->where('seller_id', $sellerId);
-        });
-
-        // Total Unique Customers
-        $totalCustomers = (clone $sellerCustomers)
-            ->distinct('user_id')
-            ->count('user_id');
-
-        // New Customers Today
-        $newCustomersToday = (clone $sellerCustomers)
-            ->whereDate('created_at', today())
-            ->distinct('user_id')
-            ->count('user_id');
-
-        // New Customers This Month
-        $newCustomersThisMonth = (clone $sellerCustomers)
-            ->whereMonth('created_at', now()->month)
-            ->whereYear('created_at', now()->year)
-            ->distinct('user_id')
-            ->count('user_id');
-
-        // Orders Received This Week
+        // Orders This Week
         $thisWeekOrders = (clone $sellerOrders)
             ->whereBetween('created_at', [
                 now()->startOfWeek(),
@@ -166,50 +159,135 @@ class DashboardController extends Controller
             ])
             ->count();
 
-        // Orders Received This Month
+        // Orders This Month
         $thisMonthOrders = (clone $sellerOrders)
             ->whereMonth('created_at', now()->month)
             ->whereYear('created_at', now()->year)
             ->count();
 
+        // Orders Grouped by Status
+        $pendingOrders = (clone $sellerOrders)
+            ->where('status', 'pending')
+            ->count();
+
+        $processingOrders = (clone $sellerOrders)
+            ->where('status', 'processing')
+            ->count();
+
+        $shippedOrders = (clone $sellerOrders)
+            ->where('status', 'shipped')
+            ->count();
+
+        $deliveredOrders = (clone $sellerOrders)
+            ->where('status', 'delivered')
+            ->count();
+
+        $cancelledOrders = (clone $sellerOrders)
+            ->where('status', 'cancelled')
+            ->count();
 
         // Recent Orders
-        $recentOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
-            $query->where('seller_id', $sellerId);
-        })
-
+        $recentOrders = (clone $sellerOrders)
             ->with(['items.product', 'user'])
             ->latest()
             ->take(5)
             ->get();
 
+        // =====================================
+        // CUSTOMER STATISTICS
+        // =====================================
 
+        $sellerCustomers = Order::whereHas('items.product', function ($query) use ($sellerId) {
+            $query->where('seller_id', $sellerId);
+        });
 
-        // Orders Grouped by Status
-        $pendingOrders = Order::where('status', 'pending')
-            ->whereHas('items.product', function ($query) use ($sellerId) {
-                $query->where('seller_id', $sellerId);
-            })->count();
+        // Total Unique Customers
+        $totalCustomers = (clone $sellerCustomers)
+            ->distinct()
+            ->count('user_id');
 
-        $processingOrders = Order::where('status', 'processing')
-            ->whereHas('items.product', function ($query) use ($sellerId) {
-                $query->where('seller_id', $sellerId);
-            })->count();
+        // Customers Today
+        $newCustomersToday = (clone $sellerCustomers)
+            ->whereDate('created_at', today())
+            ->distinct()
+            ->count('user_id');
 
-        $shippedOrders = Order::where('status', 'shipped')
-            ->whereHas('items.product', function ($query) use ($sellerId) {
-                $query->where('seller_id', $sellerId);
-            })->count();
+        // Customers This Month
+        $newCustomersThisMonth = (clone $sellerCustomers)
+            ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->distinct()
+            ->count('user_id');
 
-        $deliveredOrders = Order::where('status', 'delivered')
-            ->whereHas('items.product', function ($query) use ($sellerId) {
-                $query->where('seller_id', $sellerId);
-            })->count();
+        // =====================================
+        // DAY 67 - DASHBOARD CHART DATA
+        // =====================================
 
-        $cancelledOrders = Order::where('status', 'cancelled')
-            ->whereHas('items.product', function ($query) use ($sellerId) {
-                $query->where('seller_id', $sellerId);
-            })->count();
+        // Last 6 Months Labels
+        $monthKeys = [];
+        $monthlyLabels = [];
+
+        for ($i = 5; $i >= 0; $i--) {
+            $month = now()->copy()->subMonths($i);
+
+            $monthKeys[] = $month->format('Y-m');
+            $monthlyLabels[] = $month->format('M Y');
+        }
+
+        $startDate = now()->copy()->subMonths(5)->startOfMonth();
+        $endDate = now();
+
+        // Monthly Revenue Chart
+        $monthlyRevenueResults = (clone $sellerItems)
+            ->join('orders', 'order_items.order_id', '=', 'orders.id')
+            ->where('orders.payment_status', 'paid')
+            ->whereBetween('orders.created_at', [$startDate, $endDate])
+            ->selectRaw("
+                DATE_FORMAT(orders.created_at, '%Y-%m') as month_key,
+                SUM(order_items.price * order_items.quantity) as total_revenue
+            ")
+            ->groupBy('month_key')
+            ->pluck('total_revenue', 'month_key');
+
+        $monthlyRevenueChart = [];
+
+        foreach ($monthKeys as $key) {
+            $monthlyRevenueChart[] = (float) ($monthlyRevenueResults[$key] ?? 0);
+        }
+
+        // Monthly Orders Chart
+        $monthlyOrderResults = (clone $sellerOrders)
+            ->whereBetween('created_at', [$startDate, $endDate])
+            ->selectRaw("
+                DATE_FORMAT(created_at, '%Y-%m') as month_key,
+                COUNT(*) as total_orders
+            ")
+            ->groupBy('month_key')
+            ->pluck('total_orders', 'month_key');
+
+        $monthlyOrdersChart = [];
+
+        foreach ($monthKeys as $key) {
+            $monthlyOrdersChart[] = (int) ($monthlyOrderResults[$key] ?? 0);
+        }
+
+        // Best Selling Products Chart
+        $bestSellingProductLabels = $bestSellingProducts
+            ->map(function ($item) {
+                return $item->product->name ?? 'Product unavailable';
+            })
+            ->values()
+            ->all();
+
+        $bestSellingProductData = $bestSellingProducts
+            ->pluck('total_sold')
+            ->map(fn($quantity) => (int) $quantity)
+            ->values()
+            ->all();
+
+        // =====================================
+        // RETURN SELLER DASHBOARD
+        // =====================================
 
         return view('seller.dashboard', compact(
             'totalProducts',
@@ -241,6 +319,11 @@ class DashboardController extends Controller
             'newCustomersThisMonth',
             'bestSellingProducts',
             'topRevenueProducts',
+            'monthlyLabels',
+            'monthlyRevenueChart',
+            'monthlyOrdersChart',
+            'bestSellingProductLabels',
+            'bestSellingProductData'
         ));
     }
 }
