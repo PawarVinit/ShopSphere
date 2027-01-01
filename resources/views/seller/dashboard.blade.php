@@ -193,6 +193,27 @@
             <h4>Revenue Percentage Change</h4>
             <p>{{ number_format($revenuePercentageChange, 2) }}%</p>
         </div>
+
+        {{-- Revenue Growth Insights --}}
+        <hr>
+        <h3>Revenue Growth Insights</h3>
+
+        <div class="card">
+            <h4>Revenue Growth Status</h4>
+            <p>{{ $revenueGrowthStatus }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Growth Percentage</h4>
+            <p>
+                @if($revenuePreviousMonth > 0)
+                    {{ number_format($revenuePercentageChange, 2) }}%
+                @else
+                    Not available (no previous month sales)
+                @endif
+            </p>
+        </div>
+
         {{-- Seller Analytics Charts --}}
         <h3>Seller Analytics & Charts</h3>
 

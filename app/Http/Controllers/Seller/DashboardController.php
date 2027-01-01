@@ -198,6 +198,14 @@ class DashboardController extends Controller
             ? ($revenueDifference / $revenuePreviousMonth) * 100
             : 0;
 
+        // Revenue Growth Status
+        if ($revenueDifference > 0) {
+            $revenueGrowthStatus = 'Growing';
+        } elseif ($revenueDifference < 0) {
+            $revenueGrowthStatus = 'Declining';
+        } else {
+            $revenueGrowthStatus = 'No Change';
+        }
         // =====================================
         // ORDER STATISTICS
         // =====================================
@@ -418,6 +426,7 @@ class DashboardController extends Controller
             'revenuePreviousMonth',
             'revenueDifference',
             'revenuePercentageChange',
+            'revenueGrowthStatus',
 
 
         ));
