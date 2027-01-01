@@ -261,6 +261,7 @@
 
         @forelse($recentOrders as $order)
             <div class="card">
+
                 <h4>Order #{{ $order->id }}</h4>
 
                 <p>
@@ -281,6 +282,7 @@
                 <a href="{{ route('seller.orders.index') }}">
                     View Orders
                 </a>
+
             </div>
         @empty
             <p>No recent orders found.</p>
@@ -318,6 +320,15 @@
         <div class="card">
             <a href="{{ route('storefront.show', auth()->user()->sellerProfile->id) }}">
                 View Public Store
+            </a>
+        </div>
+
+        {{-- Export Sales Report --}}
+        <div class="card">
+            <h4>Export Sales Report</h4>
+
+            <a href="{{ route('seller.salesReport.export') }}">
+                Download Sales Report (CSV)
             </a>
         </div>
 

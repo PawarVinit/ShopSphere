@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Http\Controllers\Seller;
@@ -326,4 +325,54 @@ class DashboardController extends Controller
             'bestSellingProductData'
         ));
     }
+
+
+    public function exportSalesReport()
+    {
+        $sellerId = auth()->user()->sellerProfile->id;
+
+        $orderItems = OrderItem::with(['product', 'order.user'])
+            ->whereHas('product', function ($query) use ($sellerId) {
+                $query->where('seller_id', $sellerId);
+            })
+            ->get();
+
+        return response()->streamDownload(function () use ($orderItems) {
+
+            $file = fopen('php://output', 'w');
+
+            // CSV headings
+            fputcsv($file, [
+                'Order ID',
+                'Customer Name',
+                'Product Name',
+                'Quantity',
+                'Price',
+                'Total Amount',
+                'Order Date',
+                'Payment Status'
+            ]);
+
+            // CSV data
+            foreach ($orderItems as $item) {
+
+                fputcsv($file, [
+                    $item->order->id ?? 'N/A',
+                    $item->order->user->name ?? 'N/A',
+                    $item->product->name ?? 'Product unavailable',
+                    $item->quantity,
+                    $item->price,
+                    $item->price * $item->quantity,
+                    $item->order->created_at ?? 'N/A',
+                    $item->order->payment_status ?? 'N/A'
+                ]);
+            }
+
+            fclose($file);
+
+        }, 'seller-sales-report.csv', [
+            'Content-Type' => 'text/csv',
+        ]);
+    }
+
 }

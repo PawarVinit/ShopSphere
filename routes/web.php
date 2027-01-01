@@ -64,16 +64,16 @@ Route::prefix('seller')
     ->middleware(['auth', 'role:seller', 'seller.approved'])
     ->group(function () {
 
-    Route::put('/products/bulk-status', [
-         ProductController::class,
-        'bulkUpdateStatus'
+        Route::put('/products/bulk-status', [
+            ProductController::class,
+            'bulkUpdateStatus'
         ])->name('products.bulkStatus');
 
         // Bulk Product Status Update
         Route::put('/products/bulk-status', [
             ProductController::class,
-                'bulkUpdateStatus'
-                ])->name('products.bulkStatus');
+            'bulkUpdateStatus'
+        ])->name('products.bulkStatus');
 
         Route::resource('products', ProductController::class)
             ->except(['update', 'destroy']);
@@ -85,13 +85,13 @@ Route::prefix('seller')
             ProductController::class,
             'update'
         ])->name('products.update')
-          ->middleware('can:update,product');
+            ->middleware('can:update,product');
 
         Route::delete('/products/{product}', [
             ProductController::class,
             'destroy'
         ])->name('products.destroy')
-          ->middleware('can:delete,product');
+            ->middleware('can:delete,product');
 
         Route::put('/orders/items/{item}/status', [
             SellerOrderController::class,
@@ -104,6 +104,11 @@ Route::prefix('seller')
 
         Route::put('/profile', [ProfileController::class, 'update'])
             ->name('profile.update');
+
+        Route::get('/sales-report/export', [
+            \App\Http\Controllers\Seller\DashboardController::class,
+            'exportSalesReport'
+        ])->name('salesReport.export');
     });
 
 // Admin Routes
@@ -131,7 +136,7 @@ Route::prefix('admin')
         Route::get('/orders/{order}', [AdminOrderController::class, 'show'])
             ->name('orders.show');
 
-        Route::put('/orders/{order}/status', [AdminOrderController::class,'updateStatus'])
+        Route::put('/orders/{order}/status', [AdminOrderController::class, 'updateStatus'])
             ->name('orders.updateStatus');
 
         Route::post('/orders/{order}/cancel', [AdminOrderController::class, 'cancel'])
@@ -149,11 +154,11 @@ Route::prefix('admin')
         Route::get('/products', [AdminProductController::class, 'index'])
             ->name('products.index');
 
-            // Admin Review Management
+        // Admin Review Management
         Route::get('/reviews', [AdminReviewController::class, 'index'])
-            ->name('reviews.index');    
+            ->name('reviews.index');
 
-        Route::delete('/reviews/{review}', [AdminReviewController::class,'destroy'])
+        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])
             ->name('reviews.destroy');
 
         Route::put('/products/{product}/status', [
@@ -183,19 +188,19 @@ Route::post('/login', [LoginController::class, 'login'])
 
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
-    
+
 Route::get('/customer/dashboard', [
     CustomerDashboardController::class,
     'index'
 ])->middleware(['auth', 'role:customer'])
-  ->name('customer.dashboard');
+    ->name('customer.dashboard');
 
 // Seller Dashboard
 Route::get('/seller/dashboard', [
     SellerDashboardController::class,
     'index'
 ])->middleware(['auth', 'role:seller', 'seller.approved'])
-  ->name('seller.dashboard');
+    ->name('seller.dashboard');
 
 // Checkout
 Route::get('/checkout', [OrderController::class, 'checkout'])
@@ -215,7 +220,7 @@ Route::get('/my-orders/{order}', [OrderController::class, 'show'])
 Route::post('/orders/{order}/cancel', [OrderController::class, 'cancel'])
     ->name('orders.cancel');
 
-    // Customer Reviews
+// Customer Reviews
 Route::middleware('auth')->group(function () {
 
     Route::post('/products/{product}/reviews', [
