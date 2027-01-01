@@ -134,12 +134,15 @@ class DashboardController extends Controller
 
         // Recent Orders
         $recentOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
-            $query->where('seller_id', $sellerId);
-        })
-            ->with('items.product')
-            ->latest()
-            ->take(5)
-            ->get();
+        $query->where('seller_id', $sellerId);
+            })
+        
+        ->with(['items.product', 'user'])
+        ->latest()
+        ->take(5)
+        ->get();
+
+
 
         // Orders Grouped by Status
         $pendingOrders = Order::where('status', 'pending')
