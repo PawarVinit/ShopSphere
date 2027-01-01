@@ -25,6 +25,11 @@
         <p>{{ $inactiveProducts }}</p>
     </div>
 
+    <div>
+        <h4>Pending Approval Products</h4>
+        <p>{{ $pendingApprovalProducts }}</p>
+    </div>
+
     <hr>
 
     <h3>My Recent Products</h3>

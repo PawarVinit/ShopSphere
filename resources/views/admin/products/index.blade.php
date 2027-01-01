@@ -1,103 +1,80 @@
 
 @extends('layouts.app')
 
-@section('title', 'Manage Categories - ShopSphere')
+@section('title', 'Manage Products - ShopSphere')
 
 @section('content')
 
-    <h2>Manage Categories</h2>
+    <h2>Manage Products</h2>
 
-    {{-- Success Message --}}
     @if(session('success'))
         <p style="color: green;">
             {{ session('success') }}
         </p>
     @endif
 
-    {{-- Error Message --}}
-    @if(session('error'))
-        <p style="color: red;">
-            {{ session('error') }}
-        </p>
-    @endif
+    <h3>All Products</h3>
 
-    {{-- Category Search --}}
-    <h3>All Categories</h3>
-
-    <form action="{{ route('admin.categories.index') }}" method="GET">
-        <input
-            type="text"
-            name="search"
-            placeholder="Search category..."
-            value="{{ request('search') }}"
-        >
-
-        <button type="submit">Search</button>
-
-        <a href="{{ route('admin.categories.index') }}">Clear</a>
-    </form>
-
-    <hr>
-
-    {{-- Category List --}}
-    @forelse($categories as $category)
+    @forelse($products as $product)
 
         <div>
+            <h4>{{ $product->name }}</h4>
+
             <p>
-                <strong>Name:</strong>
-                {{ $category->name }}
+                <strong>Seller:</strong>
+                {{ $product->seller->store_name ?? $product->seller->user->name ?? 'N/A' }}
             </p>
 
             <p>
-                <strong>Description:</strong>
-                {{ $category->description ?? 'N/A' }}
+                <strong>Category:</strong>
+                {{ $product->category->name ?? 'N/A' }}
             </p>
 
-            {{-- Category Status --}}
             <p>
-                <strong>Status:</strong>
-                {{ ucfirst($category->status) }}
+                <strong>Price:</strong>
+                ₹{{ number_format($product->price, 2) }}
             </p>
 
-            {{-- Activate / Deactivate --}}
-            <form
-                action="{{ route('admin.categories.updateStatus', $category->id) }}"
-                method="POST"
-            >
-                @csrf
-                @method('PUT')
+            <p>
+                <strong>Stock:</strong>
+                {{ $product->stock }}
+            </p>
 
-                @if($category->status === 'active')
-                    <button type="submit" name="status" value="inactive">
-                        Deactivate
+            <p>
+                <strong>Product Status:</strong>
+                {{ ucfirst($product->status) }}
+            </p>
+
+            <p>
+                <strong>Approval Status:</strong>
+                {{ ucfirst($product->approval_status) }}
+            </p>
+
+            @if($product->approval_status === 'pending')
+                <form
+                    action="{{ route('admin.products.updateApprovalStatus', $product->id) }}"
+                    method="POST"
+                >
+                    @csrf
+                    @method('PUT')
+
+                    <button type="submit" name="approval_status" value="approved">
+                        Approve
                     </button>
-                @else
-                    <button type="submit" name="status" value="active">
-                        Activate
+
+                    <button type="submit" name="approval_status" value="rejected">
+                        Reject
                     </button>
-                @endif
-            </form>
+                </form>
+            @endif
 
-            {{-- Delete Category --}}
-            <form
-                action="{{ route('admin.categories.destroy', $category->id) }}"
-                method="POST"
-                onsubmit="return confirm('Are you sure you want to delete this category?')"
-            >
-                @csrf
-                @method('DELETE')
-
-                <button type="submit">Delete Category</button>
-            </form>
-
+            <hr>
         </div>
 
-        <hr>
-
     @empty
-        <p>No categories found.</p>
+        <p>No products found.</p>
     @endforelse
 
-
+    {{ $products->links() }}
 
 @endsection
