@@ -360,6 +360,18 @@ class DashboardController extends Controller
             $monthlyRevenueChart[] = (float) ($monthlyRevenueResults[$key] ?? 0);
         }
 
+        // Monthly Revenue Target Achievement History
+        $monthlyRevenueAchievementStatus = [];
+
+        foreach ($monthlyRevenueChart as $revenue) {
+
+            if ($revenue >= $monthlyRevenueTarget) {
+                $monthlyRevenueAchievementStatus[] = 'Achieved';
+            } else {
+                $monthlyRevenueAchievementStatus[] = 'Not Achieved';
+            }
+        }
+
         // Monthly Orders Chart
         $monthlyOrderResults = (clone $sellerOrders)
             ->whereBetween('created_at', [$startDate, $endDate])
@@ -446,8 +458,9 @@ class DashboardController extends Controller
 
             'monthlyLabels',
             'monthlyRevenueChart',
+            'monthlyRevenueAchievementStatus',
             'monthlyOrdersChart',
-
+            
             'bestSellingProductLabels',
             'bestSellingProductData',
 
