@@ -31,23 +31,23 @@ class DashboardController extends Controller
             ->where('approval_status', 'pending')
             ->count();
 
-            // Approved Products
+        // Approved Products
         $approvedProducts = Product::where('seller_id', $sellerId)
             ->where('approval_status', 'approved')
             ->count();
 
-            // Rejected Products
+        // Rejected Products
         $rejectedProducts = Product::where('seller_id', $sellerId)
             ->where('approval_status', 'rejected')
             ->count();
-        
-            // Recent Products
+
+        // Recent Products
         $recentProducts = Product::where('seller_id', $sellerId)
             ->latest()
             ->take(5)
             ->get();
 
-            // Low Stock Products
+        // Low Stock Products
         $lowStockProducts = Product::where('seller_id', $sellerId)
             ->where('stock', '<=', 5)
             ->where('stock', '>', 0)
@@ -78,6 +78,31 @@ class DashboardController extends Controller
         $totalOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
             $query->where('seller_id', $sellerId);
         })->count();
+
+        // Base query for seller orders
+        $sellerOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
+            $query->where('seller_id', $sellerId);
+        });
+
+        // Orders Received Today
+        $todayOrders = (clone $sellerOrders)
+            ->whereDate('created_at', today())
+            ->count();
+
+        // Orders Received This Week
+        $thisWeekOrders = (clone $sellerOrders)
+            ->whereBetween('created_at', [
+                now()->startOfWeek(),
+                now()->endOfWeek()
+            ])
+            ->count();
+
+        // Orders Received This Month
+        $thisMonthOrders = (clone $sellerOrders)
+            ->whereMonth('created_at', now()->month)
+            ->whereYear('created_at', now()->year)
+            ->count();
+
 
         // Recent Orders
         $recentOrders = Order::whereHas('items.product', function ($query) use ($sellerId) {
@@ -133,6 +158,9 @@ class DashboardController extends Controller
             'approvedProducts',
             'rejectedProducts',
             'recentOrders',
+            'todayOrders',
+            'thisWeekOrders',
+            'thisMonthOrders',
         ));
     }
 }

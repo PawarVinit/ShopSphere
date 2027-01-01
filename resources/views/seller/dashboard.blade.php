@@ -110,6 +110,26 @@
 
     <hr>
 
+    {{-- Order Activity Summary --}}
+    <h3>Order Activity Summary</h3>
+
+    <div class="card">
+        <h4>Orders Today</h4>
+        <p>{{ $todayOrders }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Orders This Week</h4>
+        <p>{{ $thisWeekOrders }}</p>
+    </div>
+
+    <div class="card">
+        <h4>Orders This Month</h4>
+        <p>{{ $thisMonthOrders }}</p>
+    </div>
+
+    <hr>
+
     {{-- Order Status Statistics --}}
     <h3>My Order Status Statistics</h3>
 
