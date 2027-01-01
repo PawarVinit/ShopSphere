@@ -15,7 +15,7 @@ class DashboardController extends Controller
     {
         $sellerProfile = auth()->user()->sellerProfile;
 
-$sellerId = $sellerProfile->id;
+        $sellerId = $sellerProfile->id;
 
         // =====================================
         // PRODUCT STATISTICS
@@ -193,13 +193,18 @@ $sellerId = $sellerProfile->id;
             ->sum(DB::raw('price * quantity'));
 
         // Monthly Revenue Target
-        $monthlyRevenueTarget = 10000;
-
+        // Get Monthly Revenue Target from Seller Profile
+        $monthlyRevenueTarget = $sellerProfile->monthly_revenue_target;
         // Revenue Target Progress
         $revenueTargetProgress = $monthlyRevenueTarget > 0
             ? ($revenueThisMonth / $monthlyRevenueTarget) * 100
             : 0;
 
+        // Remaining Revenue to Reach Target
+        $remainingRevenueTarget = max(
+            $monthlyRevenueTarget - $revenueThisMonth,
+            0
+        );
         // Limit progress to 100%
         $revenueTargetProgress = min($revenueTargetProgress, 100);
 
@@ -454,7 +459,7 @@ $sellerId = $sellerProfile->id;
             'monthlyRevenueTarget',
             'revenueTargetProgress',
             'revenuePerformanceStatus',
-
+            'remainingRevenueTarget',
 
         ));
 
