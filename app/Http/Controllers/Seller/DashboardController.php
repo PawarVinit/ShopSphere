@@ -106,6 +106,22 @@ class DashboardController extends Controller
             })
             ->sum(DB::raw('price * quantity'));
 
+
+        // Paid Sales
+        $paidSales = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'paid');
+            })
+            ->sum(DB::raw('price * quantity'));
+
+        // Unpaid Sales
+        $unpaidSales = (clone $sellerItems)
+            ->whereHas('order', function ($query) {
+                $query->where('payment_status', 'unpaid');
+            })
+            ->sum(DB::raw('price * quantity'));
+
+
         // Revenue Today
         $revenueToday = (clone $sellerItems)
             ->whereHas('order', function ($query) {
@@ -145,6 +161,11 @@ class DashboardController extends Controller
 
         // Total Orders
         $totalOrders = (clone $sellerOrders)->count();
+
+        // Average Order Value
+        $averageOrderValue = $totalOrders > 0
+            ? $totalRevenue / $totalOrders
+            : 0;
 
         // Orders Today
         $todayOrders = (clone $sellerOrders)
@@ -289,42 +310,59 @@ class DashboardController extends Controller
         // RETURN SELLER DASHBOARD
         // =====================================
 
+
         return view('seller.dashboard', compact(
             'totalProducts',
             'activeProducts',
             'inactiveProducts',
             'recentProducts',
+
             'totalRevenue',
+            'paidSales',
+            'unpaidSales',
+            'averageOrderValue',
+
             'totalOrders',
             'totalProductsSold',
+
             'pendingOrders',
             'processingOrders',
             'shippedOrders',
             'deliveredOrders',
             'cancelledOrders',
+
             'lowStockProducts',
             'outOfStockProducts',
+
             'pendingApprovalProducts',
             'approvedProducts',
             'rejectedProducts',
+
             'recentOrders',
+
             'todayOrders',
             'thisWeekOrders',
             'thisMonthOrders',
+
             'revenueToday',
             'revenueThisWeek',
             'revenueThisMonth',
+
             'totalCustomers',
             'newCustomersToday',
             'newCustomersThisMonth',
+
             'bestSellingProducts',
             'topRevenueProducts',
+
             'monthlyLabels',
             'monthlyRevenueChart',
             'monthlyOrdersChart',
+
             'bestSellingProductLabels',
             'bestSellingProductData'
         ));
+
     }
 
 
@@ -375,6 +413,7 @@ class DashboardController extends Controller
                 'Order Date',
                 'Payment Status',
                 'Order Status'
+
             ]);
 
             foreach ($orderItems as $item) {

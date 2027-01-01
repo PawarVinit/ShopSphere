@@ -125,6 +125,28 @@
 
         <hr>
 
+
+        {{-- Sales Report Summary --}}
+        <hr>
+
+        <h3>Sales Report Summary</h3>
+
+        <div class="card">
+            <h4>Paid Sales</h4>
+            <p>₹{{ number_format($paidSales, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Unpaid Sales</h4>
+            <p>₹{{ number_format($unpaidSales, 2) }}</p>
+        </div>
+
+        <div class="card">
+            <h4>Average Order Value</h4>
+            <p>₹{{ number_format($averageOrderValue, 2) }}</p>
+        </div>
+
+
         {{-- Seller Analytics Charts --}}
         <h3>Seller Analytics & Charts</h3>
 
